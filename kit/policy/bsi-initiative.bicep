@@ -1,4 +1,4 @@
-// Custom initiative "BSI Grundschutz++ (ACK-Auszug)". The definition is generated from the OSCAL
+// Custom initiative "BSI Grundschutz++ (AGK-Auszug)". The definition is generated from the OSCAL
 // mapping: edit kit/controls, then run `uv run ack-kit-content generate`. Never edit the JSON.
 targetScope = 'managementGroup'
 

@@ -163,8 +163,8 @@ def initiative(content: Content) -> dict:
         "kit/controls/mappings/azure-policy.component-definition.json. Do not edit.",
         "name": INITIATIVE_NAME,
         "properties": {
-            "displayName": "BSI Grundschutz++ (ACK-Auszug)",
-            "description": "Azure Policy implementation of the Agentic Compliance Kit's "
+            "displayName": "BSI Grundschutz++ (AGK-Auszug)",
+            "description": "Azure Policy implementation of the Agentic Governance Kit's "
             "Grundschutz++ subset. One effect parameter per policy; the archetype assignments "
             "set them from the OSCAL profiles.",
             "policyType": "Custom",

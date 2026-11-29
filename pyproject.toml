@@ -1,7 +1,7 @@
-# uv workspace root of the Agentic Compliance Kit. Not a package: it pulls in the content CLI
+# uv workspace root of the Agentic Governance Kit. Not a package: it pulls in the content CLI
 # (kit/tools/content) and the dev tools, so `uv run ack-kit-content ...` works after a clone.
 [project]
-name = "agentic-compliance-kit"
+name = "agentic-governance-kit"
 version = "0.1.0"
 description = "BSI Grundschutz++ baselines in OSCAL, mapped to Azure Policy"
 requires-python = ">=3.12"

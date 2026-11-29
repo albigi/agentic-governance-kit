@@ -1,7 +1,7 @@
 [project]
 name = "ack-kit-content"
 version = "0.1.0"
-description = "Agentic Compliance Kit content tools: BSI catalogue extraction, OSCAL validation, derived Azure Policy artefacts"
+description = "Agentic Governance Kit content tools: BSI catalogue extraction, OSCAL validation, derived Azure Policy artefacts"
 requires-python = ">=3.12"
 dependencies = [
   "jsonschema[format-nongpl]>=4.23",

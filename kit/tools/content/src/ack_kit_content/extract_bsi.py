@@ -169,7 +169,7 @@ def _metadata(selection: dict, source: dict, count: int) -> dict:
         "den BSI-Mappings). Die Anforderungstexte sind unverändert."
     )
     return {
-        "title": "Grundschutz++: Auszug für das Agentic Compliance Kit",
+        "title": "Grundschutz++: Auszug für das Agentic Governance Kit",
         "last-modified": out["last_modified"],
         "version": out["version"],
         "oscal-version": oscal.OSCAL_VERSION,
@@ -197,8 +197,8 @@ def _metadata(selection: dict, source: dict, count: int) -> dict:
             {
                 "uuid": PARTY_KIT,
                 "type": "organization",
-                "name": "Agentic Compliance Kit",
-                "short-name": "ACK",
+                "name": "Agentic Governance Kit",
+                "short-name": "AGK",
             },
         ],
         "responsible-parties": [

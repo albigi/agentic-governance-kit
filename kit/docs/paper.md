@@ -18,7 +18,7 @@ This article makes three claims and ships one kit.
 | 2 | **OSCAL is the contract.** Catalogue, baselines and the control-to-policy mapping live in NIST's machine-readable format, and Azure Policy is generated from them | One source that tools, auditors and agents read and CI can test |
 | 3 | **Fix the source, not the resource.** Every change, an agent's included, lands as a pull request to infrastructure code | Drift that does not come back; agents with no write access |
 
-The **[Agentic Compliance Kit](https://github.com/albigi/agentic-compliance-kit)** is the deterministic core behind claims 1 and 2: 26 BSI Grundschutz++ controls in OSCAL, five landing-zone baselines, a mapping to 33 Azure Policy built-ins, and a template that assigns them to a management group in one click, report-only. It was built for German federal requirements and is illustrated here with a fictional federal ministry; the method fits any estate with a machine-readable control catalogue.
+The **[Agentic Governance Kit](https://github.com/albigi/agentic-governance-kit)** is the deterministic core behind claims 1 and 2: 26 BSI Grundschutz++ controls in OSCAL, five landing-zone baselines, a mapping to 33 Azure Policy built-ins, and a template that assigns them to a management group in one click, report-only. It was built for German federal requirements and is illustrated here with a fictional federal ministry; the method fits any estate with a machine-readable control catalogue.
 
 ## 1. The bottleneck is proof, not policy
 
@@ -68,7 +68,7 @@ We ran the test over the kit's 26 Grundschutz++ controls, classing each part by 
 
 **18 of the 26 controls need no model at all.** Each of the six judge controls also has a part that Policy enforces or detects. KONF.11.8 shows the split: *"Konfiguration für Anwendungen KANN schützenswerte Daten bei der Speicherung (at-rest) verschlüsseln"* (application configuration MAY encrypt sensitive data at rest). Customer-managed keys and encryption at host are rules, which Policy denies or audits per resource. Which data counts as *schützenswert* is a judgement: an agent drafts the application's protection need from its profile, a person reviews it, and the result selects the archetype, and so the baseline. The judgement never touches a resource. It picks the baseline; the baseline enforces.
 
-The sample was chosen to map onto Azure and to cover every class, so it over-represents enforce and detect; the shares illustrate the method and are not a census of Grundschutz++. The [per-control table](https://github.com/albigi/agentic-compliance-kit/blob/main/kit/docs/agent-test-sample.md) gives the reasoning for each control, and the borderline cases. The lesson holds anyway: **if your agent layer is larger than your judge class, you are paying a model to run rules.**
+The sample was chosen to map onto Azure and to cover every class, so it over-represents enforce and detect; the shares illustrate the method and are not a census of Grundschutz++. The [per-control table](https://github.com/albigi/agentic-governance-kit/blob/main/kit/docs/agent-test-sample.md) gives the reasoning for each control, and the borderline cases. The lesson holds anyway: **if your agent layer is larger than your judge class, you are paying a model to run rules.**
 
 The test also cut the brief's five agents to three. A sovereignty guard that blocks residency violations is not an agent but a Policy deny and a pipeline gate. Detection stays native, so the drift and remediation agents merge into one drift-triage agent that explains the drift and fixes the code behind it. The exception and evidence agents stay, narrowed to drafting. And the test found judge work the brief missed: profiling a new application, and mapping a changed catalogue to policy.
 
@@ -204,7 +204,7 @@ Agents that assess systems rather than people, with human oversight and logging,
 4. **Add agents only at the edge.** One identity, one tool allowlist, one output schema and one golden set per agent. No Azure write permission.
 5. **Route every change through a pull request,** with risk rated by rule and approvals bound to the commit.
 
-The [kit](https://github.com/albigi/agentic-compliance-kit) covers steps 1 to 3 today: clone it, or deploy a baseline to a test management group and see where you stand.
+The [kit](https://github.com/albigi/agentic-governance-kit) covers steps 1 to 3 today: clone it, or deploy a baseline to a test management group and see where you stand.
 
 ---
 

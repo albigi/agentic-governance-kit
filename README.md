@@ -1,4 +1,4 @@
-# Agentic Compliance Kit: BSI Grundschutz++ to Azure Policy
+# Agentic Governance Kit: BSI Grundschutz++ to Azure Policy
 This repo takes a curated subset of **BSI Grundschutz++ controls in** [**OSCAL**](https://pages.nist.gov/OSCAL/)**, groups them into baselines per landing-zone archetype, maps them to Azure Policy and deploys them to an Azure management group in one click.**
 It demonstrates the value of a rule-based, deterministic core for agentic governance solutions, using German sovereign cloud requirements as the example.
 
@@ -11,7 +11,7 @@ Curated by **Alessandro Bigi**, Cloud Solution Architect at Microsoft, with the 
 > [!IMPORTANT]
 > **This is not a compliance or auditing tool.** It does not assess, audit, certify or attest conformity with IT-Grundschutz, Grundschutz++, C5 or any other standard, and nothing it produces is audit evidence. It is a reference implementation of how controls can be written as code. Not an official BSI or Microsoft product.
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Falbigi%2Fagentic-compliance-kit%2Fmain%2Fkit%2Fpolicy%2Fazuredeploy.json)
+[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Falbigi%2Fagentic-governance-kit%2Fmain%2Fkit%2Fpolicy%2Fazuredeploy.json)
 
 The button deploys one custom initiative and one assignment at the management group you pick. The assignment is **report-only**, so nothing gets blocked.
 
@@ -137,7 +137,7 @@ Not production-ready, on purpose:
 | Initiative and group names use BSI's German titles | Translate if your teams need it |
 
 ## What's next?
-Should the kit prove useful, we might consider mapping **all Grundschutz++ controls** to Azure, not only this 26-control sample, and aligning the profiles with BSI's own baselines once they are published. Tell us in an [issue](https://github.com/albigi/agentic-compliance-kit/issues) whether that would help you, and which controls matter most.
+Should the kit prove useful, we might consider mapping **all Grundschutz++ controls** to Azure, not only this 26-control sample, and aligning the profiles with BSI's own baselines once they are published. Tell us in an [issue](https://github.com/albigi/agentic-governance-kit/issues) whether that would help you, and which controls matter most.
 
 ## Licence
 
