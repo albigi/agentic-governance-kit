@@ -1,40 +1,59 @@
-# Agentic Compliance Kit: BSI Grundschutz++ to Azure Policy, as code
+# Agentic Compliance Kit: BSI Grundschutz++ to Azure Policy
+This repo takes a curated subset of **BSI Grundschutz++ controls in** [**OSCAL**](https://pages.nist.gov/OSCAL/)**, groups them into baselines per landing-zone archetype, maps them to Azure Policy and deploys them to an Azure management group in one click.**
+It demonstrates the value of a rule-based, deterministic core for agentic governance solutions, using German sovereign cloud requirements as the example.
 
-**BSI Grundschutz++ baselines in OSCAL, mapped to Azure Policy and deployable to a management group in one click.** It is the deterministic core of agentic governance: everything a rule can settle is settled by a rule, so agents are left with only the judgements.
+The main idea is to **ground agentic judgements in a curated, traceable set of policies** derived straight from the regulatory controls: rules settle whatever a rule can, so agents are left with only the judgements.
+
+**Read the article:** [*Deterministic core, agentic edge*](kit/docs/paper.md) explains why the kit exists, how the controls map to Azure Policy, and where AI agents belong in cloud governance.
+
+Curated by **Alessandro Bigi**, Cloud Solution Architect at Microsoft, with the help of AI.
+
+> [!IMPORTANT]
+> **This is not a compliance or auditing tool.** It does not assess, audit, certify or attest conformity with IT-Grundschutz, Grundschutz++, C5 or any other standard, and nothing it produces is audit evidence. It is a reference implementation of how controls can be written as code. Not an official BSI or Microsoft product.
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Falbigi%2Fagentic-compliance-kit%2Fmain%2Fkit%2Fpolicy%2Fazuredeploy.json)
 
-The button deploys one custom initiative and one assignment at the management group you pick. The assignment is **report-only**: it blocks nothing. Azure Policy is free on Azure resources ([Microsoft, Azure Policy pricing](https://azure.microsoft.com/pricing/details/azure-policy/), crawled 2026-11-23).
+The button deploys one custom initiative and one assignment at the management group you pick. The assignment is **report-only**, so nothing gets blocked.
 
-## Why
+## Why?
 
 | Problem | What the kit does |
 |---|---|
-| German public bodies work to BSI IT-Grundschutz. Its successor, Grundschutz++, is published by BSI as machine-readable OSCAL JSON | Keeps BSI's own format and text, so every step from control to policy effect is a diffable file |
-| Azure Policy has no built-in initiative for Grundschutz++ *(inferred from the built-in definitions in Azure/azure-policy at commit `ef6a0f9a`, 2026-11-23)* | Maps 26 controls to 33 built-in policies, the Sovereign Landing Zone initiatives, Entra, services and processes |
-| A baseline differs per workload: an internet-facing app needs more than an internal one | One OSCAL profile per landing-zone archetype sets the effect of every policy |
-| Agents are sold for compliance work that a rule could do | Classifies every control as enforce, detect, judge or decide: [18 of 26 need no model](kit/docs/agent-test-sample.md) |
+| German public bodies work to BSI IT-Grundschutz. Its successor, Grundschutz++, is published by BSI as machine-readable OSCAL JSON. | Keeps BSI's own format and text, so every step from control to policy effect is a diff-ready file. |
+| Azure Policy has (as of November 2026, see [Sources](#sources)) no built-in initiative for Grundschutz++. | Maps 26 controls to 33 built-in policies, the Sovereign Landing Zone initiatives, Entra, services and processes. |
+| One baseline does not fit every workload: an application handling public data needs fewer controls than one handling confidential data. | Defines one OSCAL profile per Sovereign Landing Zone archetype, which sets the effect of every policy. |
+| Rules provide determinism, which helps agents ground their decision making. | Classifies every control as enforce, detect, judge or decide: [18 of 26 need no model](kit/docs/agent-test-sample.md). |
 
-For platform teams and security officers running Azure landing zones under BSI rules, and for anyone who wants to turn an OSCAL catalogue into Azure Policy.
+## Who is this for?
+For platform teams and security officers running Azure landing zones under BSI rules, and for anyone who wants to turn an OSCAL catalogue into Azure Policy. It is written for the people who build the platform, not for those who audit it.
 
-## How it works
+## How does it work?
 
 ```mermaid
 flowchart LR
-  BSI["BSI Grundschutz++<br/>OSCAL catalogue"] -->|extract| CAT["Catalogue subset<br/>26 controls"]
-  CAT --> PRO["5 profiles<br/>one per archetype"]
-  CAT --> CMP["Component definition<br/>control to policy, service, process"]
-  PRO --> GEN["ack-kit-content<br/>generate"]
-  CMP --> GEN
-  GEN --> INI["Initiative<br/>33 built-in policies"]
-  GEN --> ASG["Assignments<br/>effect per archetype"]
-  GEN --> TAB["Mapping table"]
-  INI --> TPL["main.bicep<br/>azuredeploy.json"]
+  subgraph SRC["OSCAL: the source of truth"]
+    CAT["BSI Grundschutz++<br/>OSCAL catalogue"] -->|select| CTL["26 controls<br/>in 8 groups"]
+    CTL --> PRO["5 profiles<br/>one per SLZ archetype"]
+    CTL --> MAP["Component definition<br/>control to policy, service, process"]
+  end
+  subgraph OUT["Generated by ack-kit-content, checked in CI"]
+    INI["Initiative<br/>33 built-in policies"]
+    ASG["Assignments<br/>effect per archetype"]
+    TAB["Readable mapping table"]
+    TPL["One-click template<br/>main.bicep, azuredeploy.json"]
+  end
+  PRO --> ASG
+  MAP --> INI
+  MAP --> ASG
+  MAP --> TAB
+  INI --> TPL
   ASG --> TPL
   TPL -->|Deploy to Azure| MG["Your management group"]
 ```
 
-The OSCAL files are the source of truth; everything to their right is generated and checked in CI. For every policy and archetype, `generate` picks one effect: `Disabled` if none of the policy's controls is in the profile, `Deny` if the mapping names the archetype, otherwise the policy's audit effect.
+The OSCAL files are the source of truth; everything generated from them is checked in CI, so a stale file fails the build. For every policy and archetype, `generate` picks one effect: `Disabled` if none of the policy's controls is in the profile, `Deny` if the mapping names the archetype, otherwise the policy's reporting effect (`Audit` or `AuditIfNotExists`).
+
+## How is it structured?
 
 | Path | What | Format |
 |---|---|---|
@@ -43,15 +62,16 @@ The OSCAL files are the source of truth; everything to their right is generated 
 | [`kit/controls/mappings`](kit/controls/mappings) | Which built-in policy, SLZ initiative, service or process implements each control; [readable table](kit/controls/mappings/azure-policy.md) | OSCAL component definition |
 | [`kit/policy`](kit/policy) | Generated initiative and per-archetype effects; Bicep modules; the one-click template | JSON, Bicep, ARM |
 | [`kit/tools/content`](kit/tools/content) | `ack-kit-content`: extract from BSI, validate against the NIST schemas, generate | Python |
-| [`kit/docs`](kit/docs) | The agent test on the 26 controls, and the article | Markdown |
+| [`kit/docs`](kit/docs) | The article, and the agent test on the 26 controls | Markdown |
 
 Details: [controls](kit/controls/README.md), [policy](kit/policy/README.md).
 
-## Deploy
+## How to deploy it?
 
-**Portal:** select the button above, pick a management group and an `archetype`, and keep `enforcementMode` at `DoNotEnforce`.
+### Azure Portal
+Select the button above, pick a management group and an `archetype`, and keep `enforcementMode` at `DoNotEnforce`.
 
-**CLI** (Azure CLI with Bicep):
+### Command Line (Az CLI + Bicep)
 
 ```bash
 az deployment mg create --management-group-id <your-mg> --location germanywestcentral \
@@ -63,18 +83,27 @@ az deployment mg create --management-group-id <your-mg> --location germanywestce
 | Custom initiative | `ack-bsi-grundschutz-plus-plus` | The management group |
 | Policy assignment | `bsi-<archetype>`, e.g. `bsi-corp` | The management group |
 
-Needs Owner on the management group, or Resource Policy Contributor plus `Microsoft.Resources/deployments/*`. Results appear in Azure Policy > Compliance after the next evaluation cycle. Set `enforcementMode=Default` only after a reporting period; in Corp and Confidential Corp it then denies storage accounts with public network access.
+### Requirements
+Required permissions at the management group level:
+- Owner on the management group, OR
+- Resource Policy Contributor plus `Microsoft.Resources/deployments/*`
 
-Remove:
+### Results
+Once set up, *Azure Policy > Compliance* shows which resources match the kit's policy rules after the next evaluation cycle. That is Azure Policy's resource state, not a verdict on your Grundschutz++ conformity.
+
+It is recommended to set `enforcementMode=Default` only after an initial reporting period. In the corp and confidential-corp archetypes, it then denies storage accounts with public network access.
+
+### Removal
+Manually remove the assignment and the initiative from the management group, or run:
 
 ```bash
 az policy assignment delete --name bsi-corp --scope /providers/Microsoft.Management/managementGroups/<your-mg>
 az policy set-definition delete --name ack-bsi-grundschutz-plus-plus --management-group <your-mg>
 ```
 
-## Customise
+## Customizations
 
-Needs Python 3.12 and [uv](https://docs.astral.sh/uv/). Run from the repository root.
+Python 3.12 and [uv](https://docs.astral.sh/uv/) are required. Run from the repository root.
 
 | To | Edit | Then |
 |---|---|---|
@@ -99,15 +128,16 @@ Not production-ready, on purpose:
 | Shortcut | Production would |
 |---|---|
 | 26 of the Grundschutz++ controls: a reference sample covering every way of implementing a control | Use the full catalogue and BSI's own baselines once published |
-| C5:2026 references are the kit's inference | Use an official BSI or auditor mapping |
-| One Deny; every other policy audits | Move to Deny per control after a reporting period |
+| C5:2026 references are the kit's inference | Use an official mapping, once BSI publishes one |
+| One Deny; every other policy only reports | Move to Deny per control after a reporting period |
 | No deployIfNotExists or modify policies, so no managed identity | Add both, with a least-privilege role assignment |
 | The button assigns one archetype at one group; the SLZ assignments and the full tree are generated but not deployed | Loop over `kit/policy/bsi-assignments.json` in your own landing-zone deployment |
 | Services and processes are named, not modelled as OSCAL system security plans | Add a system security plan per landing zone |
 | Parameter values are examples for a German federal authority | Set your own |
-| Initiative and group names use BSI's German titles | Translate if your auditors need it |
+| Initiative and group names use BSI's German titles | Translate if your teams need it |
 
-Not an official BSI or Microsoft product. Using it is not an attestation of compliance.
+## What's next?
+Should the kit prove useful, we might consider mapping **all Grundschutz++ controls** to Azure, not only this 26-control sample, and aligning the profiles with BSI's own baselines once they are published. Tell us in an [issue](https://github.com/albigi/agentic-compliance-kit/issues) whether that would help you, and which controls matter most.
 
 ## Licence
 
@@ -128,4 +158,5 @@ Not an official BSI or Microsoft product. Using it is not an attestation of comp
 | Azure Policy built-ins, commit `ef6a0f9a` | Microsoft, 2026-11-23 | https://github.com/Azure/azure-policy |
 | Deploy to Azure button | Microsoft Learn, updated 2026-06-26 | https://learn.microsoft.com/azure/azure-resource-manager/templates/deploy-to-azure-button |
 
-The article behind the kit, *Deterministic core, agentic edge*: [`kit/docs/paper.md`](kit/docs/paper.md). Author: Alessandro Bigi. Issues and pull requests welcome.
+## Contributions
+Issues and pull requests welcome.

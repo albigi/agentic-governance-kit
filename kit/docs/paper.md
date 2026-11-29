@@ -2,7 +2,7 @@
 
 **Mapping BSI Grundschutz++ to Azure Policy as code, and where AI agents belong in cloud governance**
 
-*Alessandro Bigi, Microsoft. 2026-11-30.*
+*Alessandro Bigi, Cloud Solution Architect, Microsoft. 2026-11-30.*
 
 ## The answer
 
@@ -208,7 +208,7 @@ The [kit](https://github.com/albigi/agentic-compliance-kit) covers steps 1 to 3 
 
 ---
 
-*About this article.* The ministry is fictional; all its figures come from a teaching case, and no customer data is used. The kit redistributes BSI control texts under CC BY-SA 4.0 and cites C5:2026 by criterion ID only. It is not an official BSI or Microsoft product, and using it is not an attestation of compliance. AI assistance was used in drafting; the claims, the classification and the evidence are the author's.
+*About this article.* The ministry is fictional; all its figures come from a teaching case, and no customer data is used. The kit redistributes BSI control texts under CC BY-SA 4.0 and cites C5:2026 by criterion ID only. It is not a compliance or auditing tool, nor an official BSI or Microsoft product, and using it is not an attestation of compliance. AI assistance was used in drafting; the claims, the classification and the evidence are the author's.
 
 ## Sources
 

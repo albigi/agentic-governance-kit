@@ -68,6 +68,6 @@ Run from the repository root.
 | Shortcut | Production would |
 |---|---|
 | 26 of the Grundschutz++ controls: a reference sample with every way of implementing a control, from Azure Policy to people and contracts | Use the full catalogue and BSI's own baselines once published |
-| C5:2026 mapping is the kit's inference | Use an official BSI or auditor mapping |
+| C5:2026 mapping is the kit's inference | Use an official mapping, once BSI publishes one |
 | Deny only for SLZ Global (locations) and storage public access in Corp and Confidential Corp; the rest Audit | Move to Deny per control after a reporting period |
 | Services and processes are named, not modelled as OSCAL SSPs | Add a system security plan per landing zone |
