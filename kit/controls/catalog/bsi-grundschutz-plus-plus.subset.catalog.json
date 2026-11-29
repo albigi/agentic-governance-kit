@@ -1,0 +1,3762 @@
+{
+  "catalog": {
+    "uuid": "00000000-0000-54ce-89fe-dd8ce94b2f45",
+    "metadata": {
+      "title": "Grundschutz++: Auszug für das Agentic Compliance Kit",
+      "last-modified": "2026-11-24T00:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.1.3",
+      "props": [
+        {
+          "name": "source-catalog-version",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "2026-11-19T08:31:48.012242+00:00"
+        },
+        {
+          "name": "source-commit",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35"
+        },
+        {
+          "name": "license",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "CC-BY-SA-4.0"
+        }
+      ],
+      "links": [
+        {
+          "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+          "rel": "source",
+          "text": "Anwenderkatalog Grundschutz++"
+        },
+        {
+          "href": "#00000000-0000-52f5-b6a8-e4e8c5c42689",
+          "rel": "license",
+          "text": "CC BY-SA 4.0"
+        }
+      ],
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Urheber der Anforderungen"
+        },
+        {
+          "id": "prepared-by",
+          "title": "Auszug erstellt von"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "00000000-0000-544c-b7e5-1618f1b9ecb8",
+          "type": "organization",
+          "name": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+          "short-name": "BSI",
+          "links": [
+            {
+              "href": "https://www.bsi.bund.de",
+              "rel": "homepage"
+            }
+          ]
+        },
+        {
+          "uuid": "00000000-0000-5d3c-b6c6-e5ec903b8a71",
+          "type": "organization",
+          "name": "Agentic Compliance Kit",
+          "short-name": "ACK"
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": [
+            "00000000-0000-544c-b7e5-1618f1b9ecb8"
+          ]
+        },
+        {
+          "role-id": "prepared-by",
+          "party-uuids": [
+            "00000000-0000-5d3c-b6c6-e5ec903b8a71"
+          ]
+        }
+      ],
+      "remarks": "Auszug von 26 Anforderungen aus dem Grundschutz++ Anwenderkatalog des BSI (Version 2026-11-19T08:31:48.012242+00:00, Commit dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35), lizenziert unter CC BY-SA 4.0; dieser Auszug steht unter derselben Lizenz. Änderungen: Auswahl, Unteranforderungen neben ihre Eltern verschoben, alt-identifier entfernt, Links außerhalb des Auszugs entfernt, Kit-Props ergänzt (C5:2026 abgeleitet; ISO 27001 und IT-Grundschutz 2023 aus den BSI-Mappings). Die Anforderungstexte sind unverändert."
+    },
+    "groups": [
+      {
+        "id": "UMS",
+        "title": "Umsetzung",
+        "props": [
+          {
+            "name": "label",
+            "value": "UMS",
+            "remarks": "Die Praktik Umsetzung sorgt für die systematische Planung, Implementierung und Dokumentation von Anforderungen bzw. der Sicherheitsmaßnahmen, die aus der Strukturmodellierung und Risikobewertung abgeleitet wurden. Sie stellt sicher, dass identifizierte Sicherheitsanforderungen effektiv in die organisatorischen und technischen Prozesse integriert werden. Diese Praktik umfasst die detaillierte Planung von Maßnahmen, die Festlegung von Verantwortlichkeiten und Zeitplänen sowie die Bereitstellung notwendiger Ressourcen. Zudem beinhaltet sie die Nachverfolgung der Implementierung und die Dokumentation der umgesetzten Maßnahmen. Während die Praktik Strukturmodellierung die notwendigen Anforderungen identifiziert und die Praktik Monitoring-Evaluation die Wirksamkeit der Maßnahmen überprüft, konzentriert sich die Umsetzung auf die effiziente und effektive Realisierung der erforderlichen Sicherheitsmaßnahmen."
+          }
+        ],
+        "groups": [
+          {
+            "id": "UMS.5",
+            "title": "Ausnahmemanagement",
+            "props": [
+              {
+                "name": "label",
+                "value": "5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "UMS.5.1",
+                "class": "BSI-Methodik-Grundschutz-plus-plus",
+                "title": "Autorisierung von Ausnahmen",
+                "params": [
+                  {
+                    "id": "ums.5.1-prm1",
+                    "label": "eine zuständige Person oder Rolle"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OIS-09",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CON.11.1.A5",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IND.3.2.A3",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "ORP.5.A5",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ UMS.5.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "UMS.5.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Ausnahmegenehmigungen für Verpflichtungen"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "durch {{eine zuständige Person oder Rolle}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "autorisieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "MUSS"
+                      }
+                    ],
+                    "prose": "Umsetzung MUSS Ausnahmegenehmigungen für Verpflichtungen durch {{ insert: param, ums.5.1-prm1 }} autorisieren."
+                  },
+                  {
+                    "id": "UMS.5.1_gdn",
+                    "name": "guidance",
+                    "prose": "Bei Zielkonflikten zwischen Verpflichtungen müssen diese gegeneinander abgewogen und falls erforderlich Ausnahmegenehmigungen von der zuständigen Person oder Rolle eingeholt werden. Zur Entscheidungsfindung kann eine Risikobetrachtung vorgenommen werden. Es ist zu prüfen ob die Nicht-Umsetzung von Anforderungen zur Erforderlichkeit einer Risikobetrachtung führt, siehe verwandte Anforderung."
+                  }
+                ]
+              },
+              {
+                "id": "UMS.5.2",
+                "class": "BSI-Methodik-Grundschutz-plus-plus",
+                "title": "Dokumentation von Ausnahmen",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OIS-09",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.2.2.A3",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.4.6.A6",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "ISMS.1.A12",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "ISMS.1.A13",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "ORP.5.A5",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#UMS.5.1",
+                    "rel": "required"
+                  },
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ UMS.5.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "UMS.5.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Freigegebene Ausnahmegenehmigung"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Ausnahmegenehmigungen"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "mit Begründung"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "dokumentieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "MUSS"
+                      }
+                    ],
+                    "prose": "Umsetzung MUSS Ausnahmegenehmigungen mit Begründung dokumentieren."
+                  },
+                  {
+                    "id": "UMS.5.2_gdn",
+                    "name": "guidance",
+                    "prose": "Um rechtlich bedeutsame Entscheidungen zur Informationsverarbeitung später nachvollziehen und ggf. anpassen zu können, ist eine Dokumentation dieser Entscheidungen wichtig. Die Dokumentation muss nicht separat von Geschäftsprozessen vorgenommen werden. Vielmehr ist es sogar empfehlenswert, Geschäftsprozesse und Entscheidungsdokumentation zu integrieren, z. B. in CMDBs, Aktenverzeichnissen, Commit-Messages oder Ticketsystemen. Hierbei sind auch die Anforderungen zur \"Aufgabenzuweisung\" und \"Anweisung zur Einhaltung\" zu berücksichtigen."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BES",
+        "title": "Beschaffungsmanagement",
+        "props": [
+          {
+            "name": "label",
+            "value": "BES",
+            "remarks": "Die Praktik Beschaffungsmanagement sorgt für die frühzeitige Integration von Informationssicherheit in fachliche Anforderungs-, Planungs- und Beschaffungsverfahren, einschließlich angehender Projekte. Dabei erfolgt keine Unterscheidung zwischen den Bereichen Organisation, Personal, Dienstleister, IT-Infrastruktur, Komponenten oder Gebäuden. Ziel ist es, Sicherheitsanforderungen frühzeitig in die strategische Planung einzubinden – von der \"Make-or-Buy\"-Entscheidung bis hin zur konkreten Beschaffung. Während die Praktik Compliance sich explizit auf Anforderungen auf die Informationssicherheit konzentriert, umfasst das Beschaffungsmanagement alle fachlichen, regulatorischen und technischen Anforderungen, die in die Organisation, Personal-, Dienstleisterverträge, IT-Infrastruktur, Komponenten und Gebäude integriert werden müssen."
+          }
+        ],
+        "groups": [
+          {
+            "id": "BES.2",
+            "title": "Bedarfserfassung",
+            "props": [
+              {
+                "name": "label",
+                "value": "2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "BES.2.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Dokumentation des Rechtsraums und der Datenlokation",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "4"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.18, G 0.37"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Lieferketten"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "PSS-12",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "GC-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "5.23",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "5.34",
+                    "class": "bsi-mapping"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ BES.2.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "BES.2.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Cloud-Dienste"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Geschäftsprozesse"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Rechtsraum und Datenlokation"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "dokumentieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Beschaffungsmanagement für Cloud-Dienste SOLLTE Rechtsraum und Datenlokation dokumentieren."
+                  },
+                  {
+                    "id": "BES.2.2_gdn",
+                    "name": "guidance",
+                    "prose": "Beispielsweise könnte die Datenlokation auf europäische Standorte eingeschränkt sein, während der Anbieter seinen Hauptsitz im außereuropäischen Rechtsraum hat und daher nicht der DSGVO unterliegt. Werden keine Daten aus dem Informationsverbund verarbeitet, so ist die Anforderung entbehrlich."
+                  }
+                ]
+              },
+              {
+                "id": "BES.2.3",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Vereinbarung des Rechtsraums und der Datenlokation",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "erhöht"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "4"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.18"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Lieferketten"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "GC-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "5.23",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "5.34",
+                    "class": "bsi-mapping"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#BES.2.2",
+                    "rel": "related"
+                  },
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ BES.2.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "BES.2.3_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Cloud-Dienste"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Leistungsbeschreibung"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Rechtsraum und Datenlokation mit dem Anbieter"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "vereinbaren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "KANN"
+                      }
+                    ],
+                    "prose": "Beschaffungsmanagement für Cloud-Dienste KANN Rechtsraum und Datenlokation mit dem Anbieter vereinbaren."
+                  },
+                  {
+                    "id": "BES.2.3_gdn",
+                    "name": "guidance",
+                    "prose": "Beispielsweise könnte die Datenlokation auf europäische Standorte eingeschränkt sein, während der Anbieter seinen Hauptsitz im außereuropäischen Rechtsraum hat und daher nicht der DSGVO unterliegt. Werden keine Daten aus dem Informationsverbund verarbeitet, so ist die Anforderung entbehrlich."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DLS",
+        "title": "Dienstleistersteuerung",
+        "props": [
+          {
+            "name": "label",
+            "value": "DLS",
+            "remarks": "Die Praktik Dienstleistersteuerung regelt die kontinuierliche Überwachung und Steuerung externer Dienstleister, wie etwa Outsourcing-Partner oder Cloud-Anbieter. Sie stellt sicher, dass die erbrachten Leistungen den vereinbarten Sicherheitsanforderungen entsprechen und die Dienstleister ihre vertraglichen Verpflichtungen in Bezug auf die Informationssicherheit erfüllen. Im Gegensatz dazu befasst sich die Praktik Beschaffungsmanagement mit der Auswahl von Dienstleistern sowie der vertraglichen Absicherung, wobei die Integration von Informationssicherheitsanforderungen in den Beschaffungsprozess im Vordergrund steht. Während das Beschaffungsmanagement also die Grundlage für die Zusammenarbeit mit externen Dienstleistern schafft, übernimmt die Dienstleistersteuerung die fortlaufende Kontrolle und das Management dieser Beziehungen, um sicherzustellen, dass die vereinbarten Sicherheitsstandards auch langfristig eingehalten werden."
+          }
+        ],
+        "groups": [
+          {
+            "id": "DLS.2",
+            "title": "Nutzung von digitalen Dienstleistungen",
+            "props": [
+              {
+                "name": "label",
+                "value": "2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "DLS.2.1",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Mehr-Faktor-Authentifizierung",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "3"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.18, G 0.14"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Advanced Persistent Threats (APT)"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IAM-08",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "PSS-05",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DLS.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DLS.2.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Dienstleistungen"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Konfigurationshistorie"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Mehr-Faktor-Authentifizierung"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "bei Login in Online-Dienste"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "aktivieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Dienstleistersteuerung für Dienstleistungen SOLLTE Mehr-Faktor-Authentifizierung bei Login in Online-Dienste aktivieren."
+                  },
+                  {
+                    "id": "DLS.2.1_gdn",
+                    "name": "guidance",
+                    "prose": "Online-Dienste wie die Verwaltung von TK-Rufnummern oder Cloud-Office-Anwendungen sind ein beliebtes Ziel für Angriffe durch Phishing oder Datenleaks. Sichern Sie diese Zugänge mit Mehr-Faktor-Authentifizierung (z.B. OTP) ab."
+                  }
+                ]
+              },
+              {
+                "id": "DLS.2.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Transportverschlüsselung",
+                "params": [
+                  {
+                    "id": "dls.2.2-prm1",
+                    "label": "einem anerkannten Standard"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.18, G 0.14"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Lieferketten"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-04",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-08",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DLS.2.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DLS.2.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Daten"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Konfigurationshistorie"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "den Transport"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "bei der Übertragung zum Anbieter nach {{einem anerkannten Standard}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verschlüsseln"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Dienstleistersteuerung für Daten SOLLTE den Transport bei der Übertragung zum Anbieter nach {{ insert: param, dls.2.2-prm1 }} verschlüsseln."
+                  },
+                  {
+                    "id": "DLS.2.2_gdn",
+                    "name": "guidance",
+                    "prose": "„Transport“ bedeutet hier der technische Vorgang der Datenübertragung zwischen der Institution und dem Dienstleister, also etwa über das Internet oder dedizierte Leitungen. Der Sinn dieser Vorschrift liegt darin, die Vertraulichkeit und Integrität von Informationen zu schützen, wenn sie in fremde Infrastrukturen überführt werden. Ohne eine solche Maßnahme könnte ein Angreifer Daten während der Übertragung abfangen oder manipulieren, beispielsweise über „Man-in-the-Middle“-Angriffe oder durch Abhören unsicherer Netze. Da beschaffte Dienstleistungen typischerweise außerhalb der direkten Kontrolle der Institution liegen, gibt es hier eine eigene Vorgabe, um die besondere Risikosituation beim Übergang von interner zu externer Infrastruktur gezielt abzusichern. Eine Institution kann die Anforderung praktisch umsetzen, indem sie (1) den Einsatz von Protokollen wie TLS in allen Web- und API-basierten Schnittstellen zum Anbieter sicherstellt, (2) für administrative Zugänge oder besonders sensible Datenübertragungen zusätzlich VPN-Verbindungen nutzen kann, und (3) Zertifikatsprüfungen so konfiguriert, dass unsichere oder abgelaufene Zertifikate nicht akzeptiert werden."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ARCH",
+        "title": "Architektur",
+        "props": [
+          {
+            "name": "label",
+            "value": "ARCH",
+            "remarks": "Die Praktik Architektur definiert die grundlegende Struktur sowie die Sicherheitsprinzipien der IT-Infrastruktur und leitet daraus Anforderungen für einzelne IT-Komponenten ab – etwa für Anwendungen oder IT-Systeme. Ziel ist es, eine sichere und skalierbare Basis zu schaffen. Im Rahmen dieser Praktik werden Sicherheitsanforderungen systematisch in die Gesamtarchitektur eingebettet. Dazu gehören die Gestaltung der Netzarchitektur sowie die Entwicklung übergreifender Konzepte, beispielsweise für Kryptografie oder den Schutz vor Schadsoftware."
+          }
+        ],
+        "groups": [
+          {
+            "id": "ARCH.2",
+            "title": "Netzdesign",
+            "props": [
+              {
+                "name": "label",
+                "value": "2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ARCH.2.1",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Netzsegmente",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.23, G 0.19, G 0.30, G 0.47"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Lateral Movement, Separation of Concerns"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-06",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.22",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.4.4.A7",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.14.A6",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.14.A13",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A4",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A5",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A6",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A19",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A22",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A23",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A31",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A33",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A34",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.2.A33",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.1.A15",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.2.A16",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.1.5.A9",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.2.5.A2",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.2.6.A4",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ ARCH.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ARCH.2.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Netze"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Netzplan"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "eine Unterteilung des internen Netzes in Netzsegmente"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "unter Berücksichtigung der Anforderungen der Institution und des Schutzbedarfes"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verankern"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Architektur für Netze SOLLTE eine Unterteilung des internen Netzes in Netzsegmente unter Berücksichtigung der Anforderungen der Institution und des Schutzbedarfes verankern."
+                  },
+                  {
+                    "id": "ARCH.2.1_gdn",
+                    "name": "guidance",
+                    "prose": "Die Aufteilung in Netzsegmente (auch Netzdomänen oder Subnetze genannt) ermöglicht es, verschiedene Zonen mit unterschiedlichen Schutzanforderungen – z. B. Büro-IT, Produktionsnetz, Managementnetz – getrennt zu betrachten und gezielt zu schützen. Relevant sind dabei (falls vorhanden) auch WLANs/SSIDs, IoT-Geräte wie vernetzte Kühlschränke, Hausleittechnik, operative Technologien, Industrielle Steuerungssysteme oder Netze zum Zugriff auf Speichersysteme (Storage Area Network, SAN). Die Anforderung gilt auch, wenn die Systeme nur noch als VMs oder Container existieren. Die Segmentierung kann hier in die virtuelle Netzwerk‑Ebene verlagert werden, sodass die Segmentierung weder vom Hypervisor noch von den Workloads umgangen wird. Die Einteilung in Segmente kann anhand einer Klassifizierung von Netzen erfolgen (z.B. nach Schutzbedarf der dort verarbeiteten Daten oder nach Risikoklassen angeschlossener Systeme) erfolgen. Beispiele hierfür sind Internet-Domäne, Endgeräte-Domäne, Domäne für zentrale Serverdienste, Domäne für Systeme hoher Vertraulichkeit. Alternativ können auch organisatorische Domänen verwendet werden, z. B. Personalwesen, Marketing, Finanzverwaltung, Innere Verwaltung. Die Filterkriterien können sich nach den Sicherheitsanforderungen der jeweiligen Netze im Einzelnen oder nach einer vorgenommenen Klassifikation der Netze richten. Hierzu gehören insbesondere die Anforderungen zur Authentifizierung und Autorisierung von Assets."
+                  }
+                ]
+              },
+              {
+                "id": "ARCH.2.2.1",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Externe Netzanschlüsse einschränken",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.14, G 0.23, G 0.39, G 0.40, G 0.9, G 0.47"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Internet Exposure, Command & Control"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-04",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CON.7.A7",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IND.2.1.A16",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.10.A6",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.14.A11",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.14.A28",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A18",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A18",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A2",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A19",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.3.A11",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.4.A9",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.4.A14",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.4.2.A4",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.2.5.A8",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.1.5.A9",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.3.2.1.A28",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.4.1.A11",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.4.4.A5",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ ARCH.2.2.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ARCH.2.2.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Netze"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Netzplan"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Verbindungen über externe Netzanschlüsse"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "einschränken"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Architektur für Netze SOLLTE Verbindungen über externe Netzanschlüsse einschränken."
+                  },
+                  {
+                    "id": "ARCH.2.2.1_gdn",
+                    "name": "guidance",
+                    "prose": "Dient dazu, die Angriffsfläche zu reduzieren, unerwünschte Ein- und Ausleitungen zu begrenzen und das Risiko von Datenabflüssen zu minimieren. Für mobile Systeme kann dies z. B. über das Erzwingen einer VPN-Verbindung ins gefilterte Netz der Institution oder über die Verwendung eines direkten Internetzugangs erfolgen, welcher über einen Direct-Internet-Access Agenten abgesichert ist."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "ARCH.5",
+            "title": "Perimeterschutz",
+            "props": [
+              {
+                "name": "label",
+                "value": "5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "ARCH.5.1",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Einschränkung und Inspektion von Verbindungen",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.23, G 0.14, G 0.30"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-04",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.20",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IND.1.A8",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IND.2.4.A1",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.10.A6",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.14.A11",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A19",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A2",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.4.A9",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.7.A17",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.1.5.A4",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ ARCH.5.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ARCH.5.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Netze"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Firewallregeln"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Verbindungen zwischen IT-Systemen"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "einschränken"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Architektur für Netze SOLLTE Verbindungen zwischen IT-Systemen einschränken."
+                  },
+                  {
+                    "id": "ARCH.5.1_gdn",
+                    "name": "guidance",
+                    "prose": "Über Netverbindungen können unbeabsichtigte Verbindungen aufgebaut werden oder netzbasierte Angriffe über das Internet gegen die Institution erfolgen. Unerwünschter Datenverkehr nach außen können z.B. private IP-Adressen (RFC 1918 leakage), Multicasting, TCP/UDP Ports für veraltete, angreifbare Protokolle oder ICMP-Verkehr sein. Die Beschränkung der Verbindung zwischen IT-Systemen kann sowohl durch zustandsbehaftete Paketfilter, als auch mit Application Layer Gateways umgesetzt werden. Empfehlenswert ist eine Kombination aus Allowlisting, IP-Reputationslisten, Deep Packet Inspection und Durchsatzratenbegrenzung. Hierbei können Verbindungen auch nach Kategorien autorisiert werden (z.B. anhand von IP-Subnetzen oder Voraussetzungen wie per Zertifikat authentifzierten IT-Systemen). Damit dabei keine unnötigen Verbindungen zugelassen werden, ist es wichtig, die Kategorisierung möglich genau zu wählen (z.B. möglichst einzelne Subnetze statt des ganzen Netzes oder nur bestimmte Ports oder Anwendungen zuzulassen)."
+                  }
+                ]
+              },
+              {
+                "id": "ARCH.5.1.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Netzbasierte Angriffe",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "4"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.23, G 0.40"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-03",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A8",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A5",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A15",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A16",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A19",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A10",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A19",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ ARCH.5.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ARCH.5.1.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Netze"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Firewallregeln"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "bekannte netzbasierte Angriffsmethoden"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "blockieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Architektur für Netze SOLLTE bekannte netzbasierte Angriffsmethoden blockieren."
+                  },
+                  {
+                    "id": "ARCH.5.1.2_gdn",
+                    "name": "guidance",
+                    "prose": "Netzbasierte Angriffe verwenden Netzwerktechnologien (typischerweise auf OSI Layer 2-3), z.B. Fragmentierungsangriffe. Beispiele für mögliche Maßnahmen sind DHCP snooping, ARP/Dynamic ARP Inspection, IP-source guard, BPDU guard, root guard, port-security (sticky MAC)."
+                  }
+                ]
+              },
+              {
+                "id": "ARCH.5.1.6",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Blockieren direkter Management-Verbindungen",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "3"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.23, G 0.40"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Internet Exposure"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "COS-05",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A11",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.1.A21",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.1.2.A21",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A4",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.1.A13",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A2",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A6",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "NET.3.2.A18",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.2.A16",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.2.5.A25",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.1.5.A5",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ ARCH.5.1.6"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "ARCH.5.1.6_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Externe Netzanschlüsse"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Firewallregeln"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Verbindungen zu Management-Schnittstellen"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "blockieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Architektur für Externe Netzanschlüsse SOLLTE Verbindungen zu Management-Schnittstellen blockieren."
+                  },
+                  {
+                    "id": "ARCH.5.1.6_gdn",
+                    "name": "guidance",
+                    "prose": "Zum Internet offene Management-Schnittstellen werden von Angreifern durch Scans leicht gefunden und sind häufig Ziel von Angriffen. Deshalb ist es sinnvoll, alle eingehenden Verbindungen zu Management-Schnittstellen aus externen Netzen zu blockieren, einschließlich der Verwaltung von VPN- und Firewallsystemen selbst. Wenn eine Administration dieser Systeme aus der Ferne erforderlich ist, so kann dieser Zugriff stattdessen über ein VPN in das interne Netz hergestellt werden, wobei auch hiermit ein erhöhten Risiko für Angriffe einhergeht."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "BER",
+        "title": "Berechtigung",
+        "props": [
+          {
+            "name": "label",
+            "value": "BER",
+            "remarks": "Die Praktik Berechtigung stellt sicher, dass ausschließlich autorisierte Personen und IT-Systeme Zugriff auf sensible Informationen und Ressourcen erhalten. Sie regelt die Verwaltung von Identitäten und Berechtigungen, um die Vertraulichkeit, Integrität und Verfügbarkeit von Informationen zu gewährleisten. Dabei bildet die Praktik Berechtigung eine zentrale Schnittstelle zwischen den Praktiken Personal, Dienstleistersteuerung, Asset Management und Gebäudemanagement. Während IT-Systeme den Zugriff regeln, behandeln die Praktik Personal den Umgang mit Mitarbeitenden. Die Praktik Berechtigung vereint diese organisatorischen und technischen Aspekte, um Zugriffsrechte sicher und effizient zu verwalten."
+          }
+        ],
+        "groups": [
+          {
+            "id": "BER.3",
+            "title": "Zugangskonten",
+            "props": [
+              {
+                "name": "label",
+                "value": "3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "BER.3.16",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Keine Gruppenkonten",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.36, G 0.30, G 0.32"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Insider Threat"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IAM-08",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ BER.3.16"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "BER.3.16_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "IT-Betriebskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Gruppenkonten im Regelbetrieb"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "untersagen"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Berechtigung SOLLTE Gruppenkonten im Regelbetrieb untersagen."
+                  },
+                  {
+                    "id": "BER.3.16_gdn",
+                    "name": "guidance",
+                    "prose": "Ein Gruppenkonto (englisch shared account) bezeichnet hier ein Zugangskonto, das von mehreren natürlichen Personen gemeinsam genutzt wird und daher keiner einzelnen natürlichen Person eindeutig zugeordnet werden kann. Vom Regelbetrieb erfasst ist die gewöhnliche, wiederkehrende Nutzung im Tagesgeschäft, nicht jedoch ein eng begrenzter Ausnahmefall mit gesonderter Begründung und Absicherung, sowie nachvollziehbarer Zuordnung der Nutzung zu einer konkreten Person. Der Ausschluss von Gruppenkonten hat das Ziel die Nachvollziehbarkeit von Zugriffen und Änderungen zu verbessern und eine eindeutige Verantwortlichkeit für die Nutzung von Berechtigungen sicherzustellen. Die Verwendung von Gruppenkonten im Regelbetrieb könnten hingegen die Aufklärung von Sicherheitsvorfällen erschweren, die missbräuchliche Nutzung von Zugriffsrechten begünstigen oder nach dem Ausscheiden einzelner Nutzer unbemerkte Zugriffsmöglichkeiten bestehen lassen. Für technisch unvermeidbare Sonderfälle können stattdessen speziell gekennzeichneter Funktions- oder Dienstkonten (service accounts) verwendet werden. Im Unterschied zu Gruppenkonten sind Service Accounts nicht zur gemeinsamen interaktiven Nutzung durch mehrere Mitarbeiter gedacht. Sie können beispielsweise einen Datenbankdienst mit einer Anwendung verbinden, automatisierte Datensicherungen durchführen oder den Datenaustausch zwischen zwei Systemen ermöglichen. Um klar von Gruppenkonten abgegrenzt zu sein benötigt ein Dienstkonto eine klar nachvollziehbare Zweckbindung, die Sperrung interaktiver Anmeldungen, sowie eine regelmäßige Erneuerung von Authentisierungsmerkmalen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "BER.4",
+            "title": "Berechtigungsmanagement",
+            "props": [
+              {
+                "name": "label",
+                "value": "4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "BER.4.1",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Prinzip der geringsten Berechtigungen",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.36, G 0.30, G 0.32, G 0.18"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Security by Default, Privilegierte Rechte"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IAM-02",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IAM-06",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ BER.4.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "BER.4.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Inventar Berechtigungen"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "die Vergabe von Berechtigungen nach dem Prinzip der geringsten Berechtigungen"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "einschränken"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Berechtigung SOLLTE die Vergabe von Berechtigungen nach dem Prinzip der geringsten Berechtigungen einschränken."
+                  },
+                  {
+                    "id": "BER.4.1_gdn",
+                    "name": "guidance",
+                    "prose": "Das Prinzip der geringsten Berechtigungen, im Englischen als Principle of Least Privilege (PoLP) bekannt, besagt, dass Nutzende, Prozesse oder Systeme nur die minimal notwendigen Zugriffsrechte erhalten dürfen, um die ihnen jeweils zugewiesenen Aufgaben zu erfüllen. Dies dient primär der Minimierung der Angriffsfläche und der Begrenzung potenzieller Schäden. Sollte beispielsweise ein Zugangskonto durch Phishing kompromittiert werden, könnte ein Angreifer ohne dieses Prinzip weitreichenden Zugriff auf kritische Daten oder Systeme erlangen und diese manipulieren, exfiltrieren oder verschlüsseln. Die konsequente Anwendung dieses Grundsatzes kann die Ausbreitung von Schadsoftware nach einem ersten Eindringen erheblich erschweren und sicherstellen, dass Mitarbeitende nur jene Informationen einsehen, die für ihre Tätigkeit unmittelbar relevant sind. Hierdurch wird auch das Risiko von Datendiebstahl durch Innentäter reduziert. Es empfiehlt sich als Ergänzung hier auch das \"Need to know\"-Prinzip zu betrachten, da sich beide Prinzipien ergänzen. Während das \"Least Privilege\"-Prinzip auf Systremrechte, Rollen und Berechtigungen fokussiert, liegt der Fokus des \"Need to know\"-Prinzips mehr auf Informationen und Datenzugriff. Zur sinnvollen Umsetzung kann die Institution ein rollenbasiertes Berechtigungskonzept (Role-Based Access Control, RBAC) etablieren, bei dem Berechtigungen nicht an einzelne Personen, sondern an vordefinierte Rollen (z.B. \"Finanzbuchhaltung\" oder \"Netzwerkadministrator\") gebunden werden. Für die Einführung in eine bestehende Umgebung kann ein gestuftes Vorgehen gewählt werden: (1) Zunächst wird ein Überwachungsmodus (\"Audit-Only\") aktiviert, der protokolliert, welche Zugriffe durch eine strengere Richtlinie verweigert würden, ohne sie tatsächlich zu blockieren. (2) Anschließend werden diese Protokolle analysiert, um legitime, für den Geschäftsbetrieb notwendige Zugriffe zu identifizieren und diese gezielt in die jeweiligen Rollen und Berechtigungsgruppen aufzunehmen. (3) Erst wenn keine legitimen Zugriffe mehr in den Protokollen als \"verweigert\" auftauchen, wird die Richtlinie scharf geschaltet und blockiert aktiv alle nicht explizit erlaubten Zugriffe. Alle relevanten Anforderungen zur Vergabe von Berechtigungen können mit den Handlungsworten \"authentifizieren\", \"autorisieren\" und \"einschränken\" gefunden werden."
+                  }
+                ]
+              },
+              {
+                "id": "BER.4.1.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "JIT‑/JEA‑Berechtigungen",
+                "params": [
+                  {
+                    "id": "ber.4.1.2-prm1",
+                    "label": "besonders kritische Ressourcen oder Zugänge"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "erhöht"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "5"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.32, G 0.30, G 0.36"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IAM-06",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ BER.4.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "BER.4.1.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Inventar Berechtigungen"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "die Berechtigung zum Zeitpunkt des Zugriffs"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "für {{besonders kritische Ressourcen oder Zugänge}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "aktivieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "KANN"
+                      }
+                    ],
+                    "prose": "Berechtigung KANN die Berechtigung zum Zeitpunkt des Zugriffs für {{ insert: param, ber.4.1.2-prm1 }} aktivieren."
+                  },
+                  {
+                    "id": "BER.4.1.2_gdn",
+                    "name": "guidance",
+                    "prose": "„JIT‑/JEA‑Berechtigungen“ (Just‑In‑Time/Just‑Enough‑Access) ist die zeitlich und inhaltlich begrenzte Vergabe von Rechten zum Zeitpunkt eines Zugriffs auf eine Ressource. Dies kann insbesondere für privilegierte Zugangskonten und Administrationszugänge sinnvoll sein, um erhöhte Rechte nur genau dann zu ermöglichen, wenn sie wirklich erforderlich sind."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "BER.7",
+            "title": "Schlüsselmanagement",
+            "props": [
+              {
+                "name": "label",
+                "value": "7"
+              }
+            ],
+            "controls": [
+              {
+                "id": "BER.7.13",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Gültigkeit",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.36"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Cryptography"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-07",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-17",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ BER.7.13"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "BER.7.13_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "IT-Betriebskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "die Verifikation der Gültigkeit des Schlüssels"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "vor jeder Nutzung"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verankern"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Berechtigung SOLLTE die Verifikation der Gültigkeit des Schlüssels vor jeder Nutzung verankern."
+                  },
+                  {
+                    "id": "BER.7.13_gdn",
+                    "name": "guidance",
+                    "prose": "Die Gültigkeit ergibt sich aus Nutzungszeit und Revocation-Status. Für die Implementierung genügt es, wenn die eingesetzten IT-Produkte bereits so entwickelt oder beschafft worden sind, dass sie die Prüfung automatisiert durchführen."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "NOT",
+        "title": "Notfallplanung",
+        "props": [
+          {
+            "name": "label",
+            "value": "NOT",
+            "remarks": "Die Notfallplanung stellt sicher, dass bei schwerwiegenden Störungen oder Krisen schnell und koordiniert reagiert wird, um den Fortbestand kritischer Geschäftsprozesse und die Wiederherstellung der betroffenen Systeme zu gewährleisten. Notfallplanung adressiert umfassende Notfälle und Krisensituationen, während die Sicherheitsvorfallbehandlung spezifisch auf Informationssicherheitsvorfälle fokussiert ist. Notfallmanagement ist strategisch und organisatorisch umfassender, während die Vorfallbehandlung auf operative Sicherheitsprobleme eingeht."
+          }
+        ],
+        "groups": [
+          {
+            "id": "NOT.4",
+            "title": "Datensicherung",
+            "props": [
+              {
+                "name": "label",
+                "value": "4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "NOT.4.4",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Automatische Datensicherung",
+                "params": [
+                  {
+                    "id": "not.4.4-prm1",
+                    "label": "einen automatisierten Mechanismus"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "3"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.45, G 0.39"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-06",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.13",
+                    "class": "bsi-mapping"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ NOT.4.4"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "NOT.4.4_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Daten"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Datensicherungskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "die Datensicherung"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "durch {{einen automatisierten Mechanismus}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "ausführen"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Notfallplanung für Daten SOLLTE die Datensicherung durch {{ insert: param, not.4.4-prm1 }} ausführen."
+                  },
+                  {
+                    "id": "NOT.4.4_gdn",
+                    "name": "guidance",
+                    "prose": "Ein automatisierter Mechanismus (engl. automated mechanism) ist hier ein technisches Verfahren, das ohne manuelles Zutun in festgelegten Intervallen oder bei bestimmten Ereignissen Sicherungskopien von Daten erstellt und dokumentiert. Er kann z. B. über Skripte, Backup-Software oder systemeigene Dienste umgesetzt werden, die regelmäßig und zuverlässig ausgeführt werden. Der Zweck solcher Mechanismen liegt darin, menschliche Fehlerquellen und Auslassungen zu vermeiden, denn eine manuelle Sicherung könnte in Stresssituationen übersehen werden oder unvollständig sein. Die Vorgabe kann so verhindern, dass im Falle von Schadsoftwarebefall oder Hardwareausfall kritische Daten unwiederbringlich verloren gehen, und sie kann eine schnelle Wiederherstellung der Arbeitsfähigkeit nach einem Vorfall ermöglichen. Ohne Automatisierung könnte eine Institution etwa nach einem Ransomware-Angriff feststellen, dass keine aktuelle Sicherung vorliegt. Die Anforderung ist auch dann erfüllt, wenn zusätzlich manuelle Datensicherungen durchgeführt werden."
+                  }
+                ]
+              },
+              {
+                "id": "NOT.4.12",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Georedundanz",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "erhöht"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "5"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.39, G 0.5, G 0.6, G 0.7, G 0.45"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-09",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ NOT.4.12"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "NOT.4.12_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Datensicherungskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "die georedundante Aufbewahrung mindestens einer Kopie der Datensicherung"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verankern"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "KANN"
+                      }
+                    ],
+                    "prose": "Notfallplanung KANN die georedundante Aufbewahrung mindestens einer Kopie der Datensicherung verankern."
+                  },
+                  {
+                    "id": "NOT.4.12_gdn",
+                    "name": "guidance",
+                    "prose": "Werden Datensicherungen in der Nähe von Originaldaten aufbewahrt, so könnten beide von Elementaren Gefährdungen wie Überflutungen betroffen sein. Georedundant bedeutet in der Regel 200km Luftlinie oder mehr von den Originaldaten entfernt. Details siehe BSI Kriterien für die Standortwahl von Rechenzentren. Die Anforderung kann auch durch die gegenseitige Aufbewahrung in georedundanten Rechenzentren erfüllt werden."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "DET",
+        "title": "Detektion",
+        "props": [
+          {
+            "name": "label",
+            "value": "DET",
+            "remarks": "Die Praktik Detektion sorgt dafür, dass sicherheitsrelevante Ereignisse rechtzeitig erkannt werden. Zu diesem Zweck werden geeignete organisatorische, personelle und technische Maßnahmen im Vorfeld geplant, implementiert und regelmäßig geübt. Damit die Detektion erfolgreich ist, muss umfassend protokolliert werden. Das Zusammenspiel zwischen den Praktiken Protokollierung und Detektion ist für die erfolgreiche Erkennung sicherheitsrelevanter Ereignisse unerlässlich. Die Praktik Detektion regelt jedoch nicht den Umgang mit sicherheitsrelevanten Ereignissen nach deren Erkennung. Dies ist Aufgabe der Praktik Sicherheitsvorfallsbehandlung."
+          }
+        ],
+        "groups": [
+          {
+            "id": "DET.3",
+            "title": "Protokollierung",
+            "props": [
+              {
+                "name": "label",
+                "value": "3"
+              }
+            ],
+            "controls": [
+              {
+                "id": "DET.3.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Protokollierung in IT-Systemen",
+                "params": [
+                  {
+                    "id": "det.3.2-prm1",
+                    "label": "eine bestimmte Frist"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.37, G 0.32, G 0.29"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-10",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-12",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-14",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.15",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.1.4.A8",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.5.4.A4",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "DER.2.2.A9",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.5.A9",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DET.3.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DET.3.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "IT-Systeme"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Detektionskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Sicherheitsrelevante Ereignisse"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "mindestens für {{eine bestimmte Frist}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "protokollieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Detektion für IT-Systeme SOLLTE Sicherheitsrelevante Ereignisse mindestens für {{ insert: param, det.3.2-prm1 }} protokollieren."
+                  },
+                  {
+                    "id": "DET.3.2_gdn",
+                    "name": "guidance",
+                    "prose": "Für die Definition eines Sicherheitsrelevanten Ereignisses, siehe Glossar (Namensräume des Grundschutz++). Relevant sind hierbei insbesondere die Protokollierung auf zentralen Diensten und Servern. Dazu gehören auch vorhandene Cloud-Anwendungen oder -Dienste. Hier besteht ein enger Bezug zur Praktik Änderungen und Tests."
+                  }
+                ]
+              },
+              {
+                "id": "DET.3.7",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Revisionssicherheit",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "4"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.18, G 0.37"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Insider Threat"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-15",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-14",
+                    "class": "inferred"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DET.3.7"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DET.3.7_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Detektionskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "Änderungen am Audit Log"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "revisionssicher"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "dokumentieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Detektion SOLLTE Änderungen am Audit Log revisionssicher dokumentieren."
+                  },
+                  {
+                    "id": "DET.3.7_gdn",
+                    "name": "guidance",
+                    "prose": "Wenn die Protokollaufzeichnung unzureichend vor Veränderung geschützt ist, könnten Innentäter diese manipulieren oder löschen, um nicht erkannt oder belangt zu werden. Hierzu gehört auch, dass Administrierende die Protokolldaten zu ihren eigenen Tätigkeiten manipulieren oder löschen könnten. Die Integrität kann durch die Erstellung und getrennte Aufbewahrung von kryptografischen Hashes oder ein Versionskontrollsystem sichergestellt werden. Um sicherzustellen, dass nur autorisierte Personen die Protokolle verändern können, können z.B. Verschlüsselung und getrennte Aufbewahrung des Schlüssels, einmalig beschreibare Datenträger, oder ein Protokollierungsserver/SIEM mit stark eingeschränkten Zugriffsrechten eingesetzt werden. Auch die Aufzeichnung in einer öffentlichen Transparenzdatei ist möglich, wenn die Protokolle keine vertraulichen Daten enthalten."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "DET.4",
+            "title": "Überwachung von Aktivitäten",
+            "props": [
+              {
+                "name": "label",
+                "value": "4"
+              }
+            ],
+            "controls": [
+              {
+                "id": "DET.4.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Automatische Angriffserkennung",
+                "params": [
+                  {
+                    "id": "det.4.2-prm1",
+                    "label": "einen automatisierten Mechanismus"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "5"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.39, G 0.23, G 0.32"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-13",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.16",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "DER.1.A17",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.1.1.A27",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.1.9.A19",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.2.5.A17",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.4.4.A17",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DET.4.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DET.4.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "IT-Systeme"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Detektionskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "diese auf Anzeichen für Angriffe"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "durch {{einen automatisierten Mechanismus}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "überwachen"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Detektion für IT-Systeme SOLLTE diese auf Anzeichen für Angriffe durch {{ insert: param, det.4.2-prm1 }} überwachen."
+                  },
+                  {
+                    "id": "DET.4.2_gdn",
+                    "name": "guidance",
+                    "prose": "Wenn professionelle Tätergruppen Zugriff auf Systeme und Daten erhalten, nutzen sie diese zunehmend schneller für ihre Zwecke aus, z.B. um Daten abfließen zu lassen oder Ransomware zu verteilen. Zur Umsetzung können sowohl netz- als auch hostbasierte Erkennungssysteme (NIDS und HIDS) verwendet werden. Für die Detektion bei IT-Systemen ohne Installationsmöglichkeit wie Appliances, IoT-Geräte oder OT-Systeme kann ein kombinierter Ansatz aus Netzwerk- und Loganalyse sinnvoll sein. Angriffe können signaturbasiert, sowie durch Verhaltensanalyse und Anomalien erkannt werden. Die Anforderung kann auch mit bereits vorhandenen oder im System integrierten Angriffserkennungsmechanismen erfüllt werden. Zweckmäßig ist es Schwellwerte und Kategorien (Info, Warnung, Alarm) so festzulegen, dass Probleme frühzeitig erkannt werden können, aber beim Betriebspersonal keine Alarmmüdigkeit (alert fatigue) aufkommt. Hierzu ist es hilfreich die Ergebnisse regelmäßig auszuwerten und wenn nötig Korrekturmaßnahmen zu ergreifen."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "DET.5",
+            "title": "Management von Schwachstellen",
+            "props": [
+              {
+                "name": "label",
+                "value": "5"
+              }
+            ],
+            "controls": [
+              {
+                "id": "DET.5.3",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Schwachstellenscans",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "3"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.28, G 0.23, G 0.18"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-25",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.8",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "IND.1.A12",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "INF.13.A23",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.1.A20",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.1.A22",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DET.5.3"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DET.5.3_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Detektionskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "eine Vorgehensweise zum Scan nach Schwachstellen"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "einschließlich deren Auswertung und Behandlung"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verankern"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Detektion SOLLTE eine Vorgehensweise zum Scan nach Schwachstellen einschließlich deren Auswertung und Behandlung verankern."
+                  },
+                  {
+                    "id": "DET.5.3_gdn",
+                    "name": "guidance",
+                    "prose": "Über das Netz erreichbare Schwachstellen bergen das Risiko, dass hierüber Angriffe in IT-Systeme und Anwendungen eindringen, Daten auslesen oder sich über das Netz verbreiten. Schwachstellenscans finden solche Lücken, indem sie Anfragen zu bekannten Schwachstellen im Netz stellen und die Antworten auswerten. Regelmäßige Scans tragen dazu bei, dass Sicherheitslücken entdeckt werden, bevor sie ausgenutzt werden."
+                  }
+                ]
+              },
+              {
+                "id": "DET.5.10",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Zeitnahes Patchmanagement",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "3"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.28, G 0.23"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-27",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-28",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.8",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.4.2.A30",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CON.8.A8",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.3.A1",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS.1.1.3.A15",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "SYS.2.1.A3",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ DET.5.10"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "DET.5.10_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Detektionskonzept"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "ein zeitnahes Patchmanagement"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verankern"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Detektion SOLLTE ein zeitnahes Patchmanagement verankern."
+                  },
+                  {
+                    "id": "DET.5.10_gdn",
+                    "name": "guidance",
+                    "prose": "Patches (Updates oder Sicherheitsaktualisierungen) sind neue Versionen, die Sicherheitslücken schließen. Je nach Aufbau der betroffenen Assets kann es bei der Aktualisierung auch erforderlich sein, Abhängigkeiten (Bibliotheken, Upstream Software) ebenfalls zu aktualisieren. Dies kann durch automatisierte Installation oder nach einem Test umgesetzt werden. Die Umsetzung kann auch den schrittweisen Rollout von Patches vorsehen, sodass bei Fehlern im Patch nicht alle Systeme gleichzeitig betroffen sind und auch komplexe Fehlerbilder durch Rückmeldungen frühzeitig erkannt werden können. Dies kann zum Beispiel nach dem One-Many-All-Prinzip oder Blue-Green-Deployment erfolgen. Zur Beurteilung der Kritikalität von Patches kann die Krititikalität der mit dem Patch verbundenen Schwachstellen, das Risikoprofil der zu patchenden Assets oder eine Korrelation komplexer Angriffswege herangezogen werden."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "KONF",
+        "title": "Konfiguration",
+        "props": [
+          {
+            "name": "label",
+            "value": "KONF",
+            "remarks": "Die Praktik Konfiguration stellt sicher, dass IT-Komponenten – wie Anwendungen und IT-Systeme – gemäß den festgelegten Informationssicherheitsrichtlinien eingerichtet und kontinuierlich gepflegt werden, um Sicherheitslücken durch fehlerhafte oder unsichere Einstellungen zu vermeiden. Dies umfasst auch die nachvollziehbare Erstellung und Fortführung der Dokumentation."
+          }
+        ],
+        "groups": [
+          {
+            "id": "KONF.2",
+            "title": "Konfiguration von Systemen",
+            "props": [
+              {
+                "name": "label",
+                "value": "2"
+              }
+            ],
+            "controls": [
+              {
+                "id": "KONF.2.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Kryptographische Verfahren in IT-Systemen",
+                "params": [
+                  {
+                    "id": "konf.2.2-prm1",
+                    "label": "anerkannten Standards"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "3"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.18, G 0.29"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Cryptography"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-01",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-04",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.24",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CON.1.A1",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ KONF.2.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "KONF.2.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "IT-Systeme"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Konfigurationshistorie"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "kryptographische Verfahren"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "nach {{anerkannten Standards}} im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "aktivieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Konfiguration für IT-Systeme SOLLTE kryptographische Verfahren nach {{ insert: param, konf.2.2-prm1 }} im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement aktivieren."
+                  },
+                  {
+                    "id": "KONF.2.2_gdn",
+                    "name": "guidance",
+                    "prose": "Kryptographie wird für die Authentifizierung, Verschlüsselung und Integritätprüfung in Systemen verwendet, z.B. bei der Verschlüsselung von Speichermedien, bei der Anmeldung am System, Transportverschlüsselung von Systemupdates oder Integritätsprüfung von Systemfunktionen. Die Formulierung \"im Einklang mit den zugehörigen Anforderungen zum Identitäts- und Berechtigungsmanagement\" bedeutet, dass die Funktionen so zu konfigurieren sind, wie in der Praktik Berechtigung (BER) festgelegt. Hierzu gehört insbesondere die Verwendung aktueller kryptographischer Verfahren, wie sie im Thema Kryptographie zu finden ist."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "KONF.6",
+            "title": "Rollen und Berechtigungen",
+            "props": [
+              {
+                "name": "label",
+                "value": "6"
+              }
+            ],
+            "controls": [
+              {
+                "id": "KONF.6.1.2",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Isolierung von Anwendungen",
+                "params": [
+                  {
+                    "id": "konf.6.1.2-prm1",
+                    "label": "bestimmten Anwendungen"
+                  }
+                ],
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "erhöht"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "5"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.39, G 0.23"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Produktbeschreibung"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-32",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-33",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.4.4.A15",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ KONF.6.1.2"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "KONF.6.1.2_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "IT-Systeme"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Konfigurationshistorie"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "die Isolierung"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "von {{bestimmten Anwendungen}}"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "aktivieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "KANN"
+                      }
+                    ],
+                    "prose": "Konfiguration für IT-Systeme KANN die Isolierung von {{ insert: param, konf.6.1.2-prm1 }} aktivieren."
+                  },
+                  {
+                    "id": "KONF.6.1.2_gdn",
+                    "name": "guidance",
+                    "prose": "Die Isolation von Anwendungen (auch Application Sandboxing oder Application Confinement genannt) kann die Auswirkungen von Fehlfunktionen oder einer Kompromittierung auf andere Anwendungen und Systemressourcen begrenzen. Hierzu werden Zugriffe einer Anwendung auf beispielsweise Prozesse, Dateisystembereiche, Netzwerkressourcen oder Geräte auf die für ihren Betrieb vorgesehenen Ressourcen und Schnittstellen beschränkt. „Bestimmte Anwendungen“ bezeichnet die Anwendungen, für die aufgrund ihres Einsatzzwecks oder der damit verbundenen Risiken eine isolierte Ausführung vorgesehen ist. Die Isolation kann mit unterschiedlichen technischen Mechanismen umgesetzt werden. Hierzu zählen beispielsweise Betriebssystemfunktionen zur Zugriffsbeschränkung wie SELinux- oder AppArmor-Profile, containerbasierte Isolation oder die Ausführung in virtuellen Maschinen. Die verschiedenen Verfahren bieten unterschiedliche Isolationsstärken. Container teilen sich typischerweise den Kernel des Hostsystems, während virtuelle Maschinen zusätzlich über ein eigenes Gastbetriebssystem und einen eigenen Kernel gegenüber dem Hostsystem abgegrenzt sind."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "KONF.7",
+            "title": "Schutz vor Schadcode",
+            "props": [
+              {
+                "name": "label",
+                "value": "7"
+              }
+            ],
+            "controls": [
+              {
+                "id": "KONF.7.1",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Echtzeitscanner",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "normal-SdT"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "1"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.39, G 0.23"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Produktbeschreibung"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-04",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "OPS-05",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "iso27001-2022",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "8.7",
+                    "class": "bsi-mapping"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.1.1.A3",
+                    "class": "bsi-mapping-draft"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.3.3.A14",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#DET.4.2",
+                    "rel": "related"
+                  },
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ KONF.7.1"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "KONF.7.1_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "IT-Systeme"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Konfigurationshistorie"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "eine automatische Prüfung auf Schadcode"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "bei Installation oder Öffnung von Dateien"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "aktivieren"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "SOLLTE"
+                      }
+                    ],
+                    "prose": "Konfiguration für IT-Systeme SOLLTE eine automatische Prüfung auf Schadcode bei Installation oder Öffnung von Dateien aktivieren."
+                  },
+                  {
+                    "id": "KONF.7.1_gdn",
+                    "name": "guidance",
+                    "prose": "Schadcode kann sich sowohl auf lokalen Speichermedien, als auch auf Netzlaufwerken oder Wechseldatenträgern befinden. Für Netzlaufwerke kann die Anforderung auch umgesetzt werden, indem Dateien bei der Speicherung auf dem zentralen System auf Schadcode geprüft werden. Die Anwendung zur Schadcodeprüfung kann z.B. auch als EDR, XDR oder IDS bezeichnet werden. Moderne Systeme zur Erkennung von Schadcode verwenden eine Kombination aus Virensignaturen, Heuristiken, als auch Anomalieerkennung. Falls das System die Installation von Anwendungen nicht unterstützt, so ist dieser Teilschritt entbehrlich."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "KONF.11",
+            "title": "Vertrauensbeziehungen",
+            "props": [
+              {
+                "name": "label",
+                "value": "11"
+              }
+            ],
+            "controls": [
+              {
+                "id": "KONF.11.8",
+                "class": "BSI-Stand-der-Technik-Kernel",
+                "title": "Verschlüsselung schützenswerter Daten (at-rest)",
+                "props": [
+                  {
+                    "name": "sec_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_level.csv",
+                    "value": "erhöht"
+                  },
+                  {
+                    "name": "effort_level",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/effort_level.csv",
+                    "value": "5"
+                  },
+                  {
+                    "name": "confidentiality",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "2"
+                  },
+                  {
+                    "name": "integrity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "availability",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "authenticity",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/security_targets.csv",
+                    "value": "0"
+                  },
+                  {
+                    "name": "threats",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/basethreats.csv",
+                    "value": "G 0.19, G 0.14"
+                  },
+                  {
+                    "name": "tags",
+                    "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/tags.csv",
+                    "value": "Produktbeschreibung, Cryptography"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-05",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "c5-2026",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "CRY-19",
+                    "class": "inferred"
+                  },
+                  {
+                    "name": "it-grundschutz-2023",
+                    "ns": "https://schemas.ack.example/ns/oscal",
+                    "value": "APP.1.4.A8",
+                    "class": "bsi-mapping-draft"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "#00000000-0000-59c5-b1ef-5591b43d016e",
+                    "rel": "source",
+                    "text": "BSI Grundschutz++ KONF.11.8"
+                  }
+                ],
+                "parts": [
+                  {
+                    "id": "KONF.11.8_stm",
+                    "name": "statement",
+                    "props": [
+                      {
+                        "name": "target_object_categories",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/target_object_categories.csv",
+                        "value": "Anwendungen"
+                      },
+                      {
+                        "name": "documentation",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/documentation_guidelines.csv",
+                        "value": "Konfigurationshistorie"
+                      },
+                      {
+                        "name": "result",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "schützenswerte Daten"
+                      },
+                      {
+                        "name": "result_specification",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/result.csv",
+                        "value": "bei der Speicherung (at-rest)"
+                      },
+                      {
+                        "name": "action_word",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/action_words.csv",
+                        "value": "verschlüsseln"
+                      },
+                      {
+                        "name": "modal_verb",
+                        "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces/modal_verbs.csv",
+                        "value": "KANN"
+                      }
+                    ],
+                    "prose": "Konfiguration für Anwendungen KANN schützenswerte Daten bei der Speicherung (at-rest) verschlüsseln."
+                  },
+                  {
+                    "id": "KONF.11.8_gdn",
+                    "name": "guidance",
+                    "prose": "Hierbei ist insbesondere an Zugangsdaten zu denken. Die Anforderung ist auch dann erfüllt, wenn Daten statt einer Verschlüsselung mit Hash und Salt versehen sind. Zur Umsetzung siehe BSI TR-02102."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "00000000-0000-59c5-b1ef-5591b43d016e",
+          "title": "Anwenderkatalog Grundschutz++",
+          "description": "Grundschutz++ resolved catalogue, the source of every control in this subset.",
+          "rlinks": [
+            {
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "9497c7a94207a2a1f3a20e00bcf72b95c062a8052c4f04a33dd5aaf79ac90d7a"
+                }
+              ]
+            }
+          ],
+          "props": [
+            {
+              "name": "version",
+              "value": "2026-11-19T08:31:48.012242+00:00"
+            }
+          ]
+        },
+        {
+          "uuid": "00000000-0000-5faa-9600-05c88d717951",
+          "title": "BSI mapping ISO/IEC 27001:2022 Annex A to Grundschutz++",
+          "description": "Source of the iso27001-2022 props (BSI, human-reviewed, relationship subset-of).",
+          "rlinks": [
+            {
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Mappings/ISO-27001-zu-GSpp/ISO27001-AnnexA-to-GS++-mapping_collection.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "ffb785b2b0026e4c95f3eaee7a59f7ca894a298fb90743b5237a348870e91662"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "00000000-0000-508c-9b15-de76900484b0",
+          "title": "BSI mapping IT-Grundschutz Kompendium 2023 to Grundschutz++",
+          "description": "Source of the it-grundschutz-2023 props. BSI publishes it as a draft export; requirement suffixes such as -UA.2 are reduced to the requirement id.",
+          "rlinks": [
+            {
+              "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35/control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS++-mapping_collection.json",
+              "media-type": "application/json",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "df7ea11261ace956a3ebb440f60928851a4815f5545775ac9b24e4d3d22f267f"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "00000000-0000-5a5b-8304-580a794302b8",
+          "title": "Cloud Computing Compliance Criteria Catalogue (C5:2026), version 1.0.2",
+          "description": "Bundesamt für Sicherheit in der Informationstechnik (BSI), published 2026-04-07. The c5-2026 props are the kit's own inferred mapping. CC BY-ND 4.0: the kit cites criterion IDs only, never criterion text.",
+          "rlinks": [
+            {
+              "href": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/ComplianceControlsCatalogue/2026/C5_2026.pdf",
+              "media-type": "application/json"
+            }
+          ]
+        },
+        {
+          "uuid": "00000000-0000-52f5-b6a8-e4e8c5c42689",
+          "title": "Creative Commons Attribution-ShareAlike 4.0 International",
+          "rlinks": [
+            {
+              "href": "https://creativecommons.org/licenses/by-sa/4.0/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

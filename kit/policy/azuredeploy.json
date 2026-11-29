@@ -1,0 +1,1804 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-08-01/managementGroupDeploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "_generator": {
+      "name": "bicep",
+      "version": "0.49.2.45890",
+      "templateHash": "11769485861063604659"
+    }
+  },
+  "parameters": {
+    "archetype": {
+      "type": "string",
+      "defaultValue": "corp",
+      "allowedValues": [
+        "public",
+        "corp",
+        "online",
+        "confidential-corp",
+        "confidential-online"
+      ],
+      "metadata": {
+        "description": "Landing-zone archetype whose baseline to assign. It sets the effect of every policy in the initiative."
+      }
+    },
+    "enforcementMode": {
+      "type": "string",
+      "defaultValue": "DoNotEnforce",
+      "allowedValues": [
+        "DoNotEnforce",
+        "Default"
+      ],
+      "metadata": {
+        "description": "DoNotEnforce reports every result, Deny included, and blocks nothing. Default enforces the Deny effects (corp and confidential-corp: storage public network access)."
+      }
+    }
+  },
+  "variables": {
+    "$fxv#0": {
+      "public": {
+        "name": "bsi-public",
+        "managementGroup": "public",
+        "profile": "public",
+        "displayName": "BSI-Basislinie für den Archetyp Public",
+        "description": "13 Grundschutz++ controls from kit/controls/profiles/public.profile.json.",
+        "nonComplianceMessage": "Verstößt gegen die BSI-Basislinie des Archetyps (Grundschutz++). Ausnahmen nur über den Ausnahmeprozess der Plattform (UMS.5.1, UMS.5.2).",
+        "parameters": {
+          "subnetsNsgEffect": {
+            "value": "Disabled"
+          },
+          "storagePublicNetworkAccessEffect": {
+            "value": "Disabled"
+          },
+          "keyVaultPublicNetworkAccessEffect": {
+            "value": "Disabled"
+          },
+          "storageNetworkRestrictionEffect": {
+            "value": "Disabled"
+          },
+          "appGatewayWafEffect": {
+            "value": "Disabled"
+          },
+          "ddosProtectionEffect": {
+            "value": "Disabled"
+          },
+          "vmManagementPortsClosedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageSecureTransferEffect": {
+            "value": "Audit"
+          },
+          "storageMinimumTlsEffect": {
+            "value": "Audit"
+          },
+          "appServiceHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "containerAppsHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "postgresTls12Effect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageCmkEffect": {
+            "value": "Disabled"
+          },
+          "postgresCmkEffect": {
+            "value": "Disabled"
+          },
+          "vmEncryptionAtHostEffect": {
+            "value": "Disabled"
+          },
+          "keyVaultKeyExpiryEffect": {
+            "value": "Disabled"
+          },
+          "keyVaultSecretExpiryEffect": {
+            "value": "Disabled"
+          },
+          "storageSharedKeyDisabledEffect": {
+            "value": "Audit"
+          },
+          "serviceBusLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "aiServicesLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "subscriptionMaxThreeOwnersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "guestOwnersRemovedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmJitNetworkAccessEffect": {
+            "value": "Disabled"
+          },
+          "defenderForServersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForStorageEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForKeyVaultEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForResourceManagerEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmVulnerabilityAssessmentEffect": {
+            "value": "Disabled"
+          },
+          "systemUpdatesInstalledEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "periodicUpdateAssessmentEffect": {
+            "value": "Audit"
+          },
+          "vmBackupEffect": {
+            "value": "Disabled"
+          },
+          "storageGeoRedundancyEffect": {
+            "value": "Disabled"
+          }
+        }
+      },
+      "corp": {
+        "name": "bsi-corp",
+        "managementGroup": "corp",
+        "profile": "corp",
+        "displayName": "BSI-Basislinie für den Archetyp Corp",
+        "description": "21 Grundschutz++ controls from kit/controls/profiles/corp.profile.json.",
+        "nonComplianceMessage": "Verstößt gegen die BSI-Basislinie des Archetyps (Grundschutz++). Ausnahmen nur über den Ausnahmeprozess der Plattform (UMS.5.1, UMS.5.2).",
+        "parameters": {
+          "subnetsNsgEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storagePublicNetworkAccessEffect": {
+            "value": "Deny"
+          },
+          "keyVaultPublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "storageNetworkRestrictionEffect": {
+            "value": "Audit"
+          },
+          "appGatewayWafEffect": {
+            "value": "Disabled"
+          },
+          "ddosProtectionEffect": {
+            "value": "Disabled"
+          },
+          "vmManagementPortsClosedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageSecureTransferEffect": {
+            "value": "Audit"
+          },
+          "storageMinimumTlsEffect": {
+            "value": "Audit"
+          },
+          "appServiceHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "containerAppsHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "postgresTls12Effect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageCmkEffect": {
+            "value": "Audit"
+          },
+          "postgresCmkEffect": {
+            "value": "Audit"
+          },
+          "vmEncryptionAtHostEffect": {
+            "value": "Audit"
+          },
+          "keyVaultKeyExpiryEffect": {
+            "value": "Audit"
+          },
+          "keyVaultSecretExpiryEffect": {
+            "value": "Audit"
+          },
+          "storageSharedKeyDisabledEffect": {
+            "value": "Audit"
+          },
+          "serviceBusLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "aiServicesLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "subscriptionMaxThreeOwnersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "guestOwnersRemovedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmJitNetworkAccessEffect": {
+            "value": "Disabled"
+          },
+          "defenderForServersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForStorageEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForKeyVaultEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForResourceManagerEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmVulnerabilityAssessmentEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "systemUpdatesInstalledEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "periodicUpdateAssessmentEffect": {
+            "value": "Audit"
+          },
+          "vmBackupEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageGeoRedundancyEffect": {
+            "value": "Disabled"
+          }
+        }
+      },
+      "online": {
+        "name": "bsi-online",
+        "managementGroup": "online",
+        "profile": "online",
+        "displayName": "BSI-Basislinie für den Archetyp Online",
+        "description": "18 Grundschutz++ controls from kit/controls/profiles/online.profile.json.",
+        "nonComplianceMessage": "Verstößt gegen die BSI-Basislinie des Archetyps (Grundschutz++). Ausnahmen nur über den Ausnahmeprozess der Plattform (UMS.5.1, UMS.5.2).",
+        "parameters": {
+          "subnetsNsgEffect": {
+            "value": "Disabled"
+          },
+          "storagePublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "keyVaultPublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "storageNetworkRestrictionEffect": {
+            "value": "Disabled"
+          },
+          "appGatewayWafEffect": {
+            "value": "Audit"
+          },
+          "ddosProtectionEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmManagementPortsClosedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageSecureTransferEffect": {
+            "value": "Audit"
+          },
+          "storageMinimumTlsEffect": {
+            "value": "Audit"
+          },
+          "appServiceHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "containerAppsHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "postgresTls12Effect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageCmkEffect": {
+            "value": "Audit"
+          },
+          "postgresCmkEffect": {
+            "value": "Audit"
+          },
+          "vmEncryptionAtHostEffect": {
+            "value": "Audit"
+          },
+          "keyVaultKeyExpiryEffect": {
+            "value": "Audit"
+          },
+          "keyVaultSecretExpiryEffect": {
+            "value": "Audit"
+          },
+          "storageSharedKeyDisabledEffect": {
+            "value": "Audit"
+          },
+          "serviceBusLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "aiServicesLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "subscriptionMaxThreeOwnersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "guestOwnersRemovedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmJitNetworkAccessEffect": {
+            "value": "Disabled"
+          },
+          "defenderForServersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForStorageEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForKeyVaultEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForResourceManagerEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmVulnerabilityAssessmentEffect": {
+            "value": "Disabled"
+          },
+          "systemUpdatesInstalledEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "periodicUpdateAssessmentEffect": {
+            "value": "Audit"
+          },
+          "vmBackupEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageGeoRedundancyEffect": {
+            "value": "Disabled"
+          }
+        }
+      },
+      "confidential-corp": {
+        "name": "bsi-confidential-corp",
+        "managementGroup": "confidential-corp",
+        "profile": "confidential-corp",
+        "displayName": "BSI-Basislinie für den Archetyp Confidential Corp",
+        "description": "25 Grundschutz++ controls from kit/controls/profiles/confidential-corp.profile.json.",
+        "nonComplianceMessage": "Verstößt gegen die BSI-Basislinie des Archetyps (Grundschutz++). Ausnahmen nur über den Ausnahmeprozess der Plattform (UMS.5.1, UMS.5.2).",
+        "parameters": {
+          "subnetsNsgEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storagePublicNetworkAccessEffect": {
+            "value": "Deny"
+          },
+          "keyVaultPublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "storageNetworkRestrictionEffect": {
+            "value": "Audit"
+          },
+          "appGatewayWafEffect": {
+            "value": "Disabled"
+          },
+          "ddosProtectionEffect": {
+            "value": "Disabled"
+          },
+          "vmManagementPortsClosedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageSecureTransferEffect": {
+            "value": "Audit"
+          },
+          "storageMinimumTlsEffect": {
+            "value": "Audit"
+          },
+          "appServiceHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "containerAppsHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "postgresTls12Effect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageCmkEffect": {
+            "value": "Audit"
+          },
+          "postgresCmkEffect": {
+            "value": "Audit"
+          },
+          "vmEncryptionAtHostEffect": {
+            "value": "Audit"
+          },
+          "keyVaultKeyExpiryEffect": {
+            "value": "Audit"
+          },
+          "keyVaultSecretExpiryEffect": {
+            "value": "Audit"
+          },
+          "storageSharedKeyDisabledEffect": {
+            "value": "Audit"
+          },
+          "serviceBusLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "aiServicesLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "subscriptionMaxThreeOwnersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "guestOwnersRemovedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmJitNetworkAccessEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForServersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForStorageEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForKeyVaultEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForResourceManagerEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmVulnerabilityAssessmentEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "systemUpdatesInstalledEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "periodicUpdateAssessmentEffect": {
+            "value": "Audit"
+          },
+          "vmBackupEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageGeoRedundancyEffect": {
+            "value": "Audit"
+          }
+        }
+      },
+      "confidential-online": {
+        "name": "bsi-confidential-online",
+        "managementGroup": "confidential-online",
+        "profile": "confidential-online",
+        "displayName": "BSI-Basislinie für den Archetyp Confidential Online",
+        "description": "26 Grundschutz++ controls from kit/controls/profiles/confidential-online.profile.json.",
+        "nonComplianceMessage": "Verstößt gegen die BSI-Basislinie des Archetyps (Grundschutz++). Ausnahmen nur über den Ausnahmeprozess der Plattform (UMS.5.1, UMS.5.2).",
+        "parameters": {
+          "subnetsNsgEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storagePublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "keyVaultPublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "storageNetworkRestrictionEffect": {
+            "value": "Audit"
+          },
+          "appGatewayWafEffect": {
+            "value": "Audit"
+          },
+          "ddosProtectionEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmManagementPortsClosedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageSecureTransferEffect": {
+            "value": "Audit"
+          },
+          "storageMinimumTlsEffect": {
+            "value": "Audit"
+          },
+          "appServiceHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "containerAppsHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "postgresTls12Effect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageCmkEffect": {
+            "value": "Audit"
+          },
+          "postgresCmkEffect": {
+            "value": "Audit"
+          },
+          "vmEncryptionAtHostEffect": {
+            "value": "Audit"
+          },
+          "keyVaultKeyExpiryEffect": {
+            "value": "Audit"
+          },
+          "keyVaultSecretExpiryEffect": {
+            "value": "Audit"
+          },
+          "storageSharedKeyDisabledEffect": {
+            "value": "Audit"
+          },
+          "serviceBusLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "aiServicesLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "subscriptionMaxThreeOwnersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "guestOwnersRemovedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmJitNetworkAccessEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForServersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForStorageEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForKeyVaultEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForResourceManagerEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmVulnerabilityAssessmentEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "systemUpdatesInstalledEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "periodicUpdateAssessmentEffect": {
+            "value": "Audit"
+          },
+          "vmBackupEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageGeoRedundancyEffect": {
+            "value": "Audit"
+          }
+        }
+      },
+      "governance": {
+        "name": "bsi-governance",
+        "managementGroup": "governance",
+        "profile": "confidential-corp",
+        "displayName": "BSI-Basislinie für den Archetyp Confidential Corp (nur Audit)",
+        "description": "25 Grundschutz++ controls from kit/controls/profiles/confidential-corp.profile.json.",
+        "nonComplianceMessage": "Verstößt gegen die BSI-Basislinie des Archetyps (Grundschutz++). Ausnahmen nur über den Ausnahmeprozess der Plattform (UMS.5.1, UMS.5.2).",
+        "parameters": {
+          "subnetsNsgEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storagePublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "keyVaultPublicNetworkAccessEffect": {
+            "value": "Audit"
+          },
+          "storageNetworkRestrictionEffect": {
+            "value": "Audit"
+          },
+          "appGatewayWafEffect": {
+            "value": "Disabled"
+          },
+          "ddosProtectionEffect": {
+            "value": "Disabled"
+          },
+          "vmManagementPortsClosedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageSecureTransferEffect": {
+            "value": "Audit"
+          },
+          "storageMinimumTlsEffect": {
+            "value": "Audit"
+          },
+          "appServiceHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "containerAppsHttpsOnlyEffect": {
+            "value": "Audit"
+          },
+          "postgresTls12Effect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageCmkEffect": {
+            "value": "Audit"
+          },
+          "postgresCmkEffect": {
+            "value": "Audit"
+          },
+          "vmEncryptionAtHostEffect": {
+            "value": "Audit"
+          },
+          "keyVaultKeyExpiryEffect": {
+            "value": "Audit"
+          },
+          "keyVaultSecretExpiryEffect": {
+            "value": "Audit"
+          },
+          "storageSharedKeyDisabledEffect": {
+            "value": "Audit"
+          },
+          "serviceBusLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "aiServicesLocalAuthDisabledEffect": {
+            "value": "Audit"
+          },
+          "subscriptionMaxThreeOwnersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "guestOwnersRemovedEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmJitNetworkAccessEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForServersEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForStorageEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForKeyVaultEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "defenderForResourceManagerEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "vmVulnerabilityAssessmentEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "systemUpdatesInstalledEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "periodicUpdateAssessmentEffect": {
+            "value": "Audit"
+          },
+          "vmBackupEffect": {
+            "value": "AuditIfNotExists"
+          },
+          "storageGeoRedundancyEffect": {
+            "value": "Audit"
+          }
+        }
+      }
+    },
+    "baseline": "[variables('$fxv#0')[parameters('archetype')]]"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "ack-bsi-initiative",
+      "location": "[deployment().location]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-08-01/managementGroupDeploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "2319322793189809833"
+            }
+          },
+          "variables": {
+            "$fxv#0": {
+              "$comment": "Generated by `ack-kit-content generate` from kit/controls/mappings/azure-policy.component-definition.json. Do not edit.",
+              "name": "ack-bsi-grundschutz-plus-plus",
+              "properties": {
+                "displayName": "BSI Grundschutz++ (ACK-Auszug)",
+                "description": "Azure Policy implementation of the Agentic Compliance Kit's Grundschutz++ subset. One effect parameter per policy; the archetype assignments set them from the OSCAL profiles.",
+                "policyType": "Custom",
+                "metadata": {
+                  "category": "Regulatory Compliance",
+                  "version": "0.1.0",
+                  "source": "kit/controls/mappings/azure-policy.component-definition.json"
+                },
+                "parameters": {
+                  "subnetsNsgEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Subnets should be associated with a Network Security Group"
+                    }
+                  },
+                  "storagePublicNetworkAccessEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Storage accounts should disable public network access"
+                    }
+                  },
+                  "keyVaultPublicNetworkAccessEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Azure Key Vault should disable public network access"
+                    }
+                  },
+                  "storageNetworkRestrictionEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Storage accounts should restrict network access"
+                    }
+                  },
+                  "appGatewayWafEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Web Application Firewall (WAF) should be enabled for Application Gateway"
+                    }
+                  },
+                  "ddosProtectionEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Azure DDoS Protection should be enabled"
+                    }
+                  },
+                  "vmManagementPortsClosedEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Management ports should be closed on your virtual machines"
+                    }
+                  },
+                  "storageSecureTransferEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Secure transfer to storage accounts should be enabled"
+                    }
+                  },
+                  "storageMinimumTlsEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Storage accounts should have the specified minimum TLS version"
+                    }
+                  },
+                  "appServiceHttpsOnlyEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Disabled",
+                      "Deny"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: App Service apps should only be accessible over HTTPS"
+                    }
+                  },
+                  "containerAppsHttpsOnlyEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Container Apps should only be accessible over HTTPS"
+                    }
+                  },
+                  "postgresTls12Effect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: PostgreSQL flexible servers should be running TLS version 1.2 or newer"
+                    }
+                  },
+                  "storageCmkEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Storage accounts should use customer-managed key for encryption"
+                    }
+                  },
+                  "postgresCmkEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: PostgreSQL flexible servers should use customer-managed keys to encrypt data at rest"
+                    }
+                  },
+                  "vmEncryptionAtHostEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Virtual machines and virtual machine scale sets should have encryption at host enabled"
+                    }
+                  },
+                  "keyVaultKeyExpiryEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Key Vault keys should have an expiration date"
+                    }
+                  },
+                  "keyVaultSecretExpiryEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Key Vault secrets should have an expiration date"
+                    }
+                  },
+                  "storageSharedKeyDisabledEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Storage accounts should prevent shared key access"
+                    }
+                  },
+                  "serviceBusLocalAuthDisabledEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Azure Service Bus namespaces should have local authentication methods disabled"
+                    }
+                  },
+                  "aiServicesLocalAuthDisabledEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Azure AI Services resources should have key access disabled (disable local authentication)"
+                    }
+                  },
+                  "subscriptionMaxThreeOwnersEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: A maximum of 3 owners should be designated for your subscription"
+                    }
+                  },
+                  "guestOwnersRemovedEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Guest accounts with owner permissions on Azure resources should be removed"
+                    }
+                  },
+                  "vmJitNetworkAccessEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Management ports of virtual machines should be protected with just-in-time network access control"
+                    }
+                  },
+                  "defenderForServersEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Azure Defender for servers should be enabled"
+                    }
+                  },
+                  "defenderForStorageEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Microsoft Defender for Storage should be enabled"
+                    }
+                  },
+                  "defenderForKeyVaultEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Azure Defender for Key Vault should be enabled"
+                    }
+                  },
+                  "defenderForResourceManagerEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Azure Defender for Resource Manager should be enabled"
+                    }
+                  },
+                  "vmVulnerabilityAssessmentEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: A vulnerability assessment solution should be enabled on your virtual machines"
+                    }
+                  },
+                  "systemUpdatesInstalledEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: System updates should be installed on your machines (powered by Update Center)"
+                    }
+                  },
+                  "periodicUpdateAssessmentEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Deny",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Machines should be configured to periodically check for missing system updates"
+                    }
+                  },
+                  "vmBackupEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "AuditIfNotExists",
+                      "Disabled"
+                    ],
+                    "defaultValue": "AuditIfNotExists",
+                    "metadata": {
+                      "displayName": "Effect: Azure Backup should be enabled for Virtual Machines"
+                    }
+                  },
+                  "storageGeoRedundancyEffect": {
+                    "type": "String",
+                    "allowedValues": [
+                      "Audit",
+                      "Disabled"
+                    ],
+                    "defaultValue": "Audit",
+                    "metadata": {
+                      "displayName": "Effect: Geo-redundant storage should be enabled for Storage Accounts"
+                    }
+                  }
+                },
+                "policyDefinitionGroups": [
+                  {
+                    "name": "BSI_GSPP_DLS.2.2",
+                    "category": "DLS",
+                    "displayName": "DLS.2.2 Transportverschlüsselung"
+                  },
+                  {
+                    "name": "BSI_GSPP_ARCH.2.1",
+                    "category": "ARCH",
+                    "displayName": "ARCH.2.1 Netzsegmente"
+                  },
+                  {
+                    "name": "BSI_GSPP_ARCH.2.2.1",
+                    "category": "ARCH",
+                    "displayName": "ARCH.2.2.1 Externe Netzanschlüsse einschränken"
+                  },
+                  {
+                    "name": "BSI_GSPP_ARCH.5.1",
+                    "category": "ARCH",
+                    "displayName": "ARCH.5.1 Einschränkung und Inspektion von Verbindungen"
+                  },
+                  {
+                    "name": "BSI_GSPP_ARCH.5.1.2",
+                    "category": "ARCH",
+                    "displayName": "ARCH.5.1.2 Netzbasierte Angriffe"
+                  },
+                  {
+                    "name": "BSI_GSPP_ARCH.5.1.6",
+                    "category": "ARCH",
+                    "displayName": "ARCH.5.1.6 Blockieren direkter Management-Verbindungen"
+                  },
+                  {
+                    "name": "BSI_GSPP_BER.3.16",
+                    "category": "BER",
+                    "displayName": "BER.3.16 Keine Gruppenkonten"
+                  },
+                  {
+                    "name": "BSI_GSPP_BER.4.1",
+                    "category": "BER",
+                    "displayName": "BER.4.1 Prinzip der geringsten Berechtigungen"
+                  },
+                  {
+                    "name": "BSI_GSPP_BER.4.1.2",
+                    "category": "BER",
+                    "displayName": "BER.4.1.2 JIT‑/JEA‑Berechtigungen"
+                  },
+                  {
+                    "name": "BSI_GSPP_BER.7.13",
+                    "category": "BER",
+                    "displayName": "BER.7.13 Gültigkeit"
+                  },
+                  {
+                    "name": "BSI_GSPP_NOT.4.4",
+                    "category": "NOT",
+                    "displayName": "NOT.4.4 Automatische Datensicherung"
+                  },
+                  {
+                    "name": "BSI_GSPP_NOT.4.12",
+                    "category": "NOT",
+                    "displayName": "NOT.4.12 Georedundanz"
+                  },
+                  {
+                    "name": "BSI_GSPP_DET.3.2",
+                    "category": "DET",
+                    "displayName": "DET.3.2 Protokollierung in IT-Systemen"
+                  },
+                  {
+                    "name": "BSI_GSPP_DET.4.2",
+                    "category": "DET",
+                    "displayName": "DET.4.2 Automatische Angriffserkennung"
+                  },
+                  {
+                    "name": "BSI_GSPP_DET.5.3",
+                    "category": "DET",
+                    "displayName": "DET.5.3 Schwachstellenscans"
+                  },
+                  {
+                    "name": "BSI_GSPP_DET.5.10",
+                    "category": "DET",
+                    "displayName": "DET.5.10 Zeitnahes Patchmanagement"
+                  },
+                  {
+                    "name": "BSI_GSPP_KONF.2.2",
+                    "category": "KONF",
+                    "displayName": "KONF.2.2 Kryptographische Verfahren in IT-Systemen"
+                  },
+                  {
+                    "name": "BSI_GSPP_KONF.7.1",
+                    "category": "KONF",
+                    "displayName": "KONF.7.1 Echtzeitscanner"
+                  },
+                  {
+                    "name": "BSI_GSPP_KONF.11.8",
+                    "category": "KONF",
+                    "displayName": "KONF.11.8 Verschlüsselung schützenswerter Daten (at-rest)"
+                  }
+                ],
+                "policyDefinitions": [
+                  {
+                    "policyDefinitionReferenceId": "subnetsNsg",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/e71308d3-144b-4262-b144-efdc3cc90517",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('subnetsNsgEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.2.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storagePublicNetworkAccess",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/b2982f36-99f2-4db5-8eff-283140c09693",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storagePublicNetworkAccessEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.2.2.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "keyVaultPublicNetworkAccess",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/405c5871-3e91-4644-8a63-58e19d68ff5b",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('keyVaultPublicNetworkAccessEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.2.2.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storageNetworkRestriction",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/34c877ad-507e-4c82-993e-3452a6e0ad3c",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storageNetworkRestrictionEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.5.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "appGatewayWaf",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/564feb30-bf6a-4854-b4bb-0d2d2d1e6c66",
+                    "definitionVersion": "2.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('appGatewayWafEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.5.1.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "ddosProtection",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a7aca53f-2ed4-4466-a25e-0b45ade68efd",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('ddosProtectionEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.5.1.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "vmManagementPortsClosed",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/22730e10-96f6-4aac-ad84-9383d35b5917",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('vmManagementPortsClosedEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_ARCH.5.1.6"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storageSecureTransfer",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/404c3081-a854-4457-ae30-26a93ef643f9",
+                    "definitionVersion": "2.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storageSecureTransferEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DLS.2.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storageMinimumTls",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/fe83a0eb-a853-422d-aac2-1bffd182c5d0",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storageMinimumTlsEffect')]"
+                      },
+                      "minimumTlsVersion": {
+                        "value": "TLS1_2"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DLS.2.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "appServiceHttpsOnly",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a4af4a39-4135-47fb-b175-47fbdf85311d",
+                    "definitionVersion": "4.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('appServiceHttpsOnlyEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_KONF.2.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "containerAppsHttpsOnly",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0e80e269-43a4-4ae9-b5bc-178126b8a5cb",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('containerAppsHttpsOnlyEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_KONF.2.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "postgresTls12",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/a43d5475-c569-45ce-a268-28fa79f4e87a",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('postgresTls12Effect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_KONF.2.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storageCmk",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/6fac406b-40ca-413b-bf8e-0bf964659c25",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storageCmkEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_KONF.11.8"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "postgresCmk",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/12c74c95-0efd-48da-b8d9-2a7d68470c92",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('postgresCmkEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_KONF.11.8"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "vmEncryptionAtHost",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/fc4d8e41-e223-45ea-9bf5-eada37891d87",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('vmEncryptionAtHostEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_KONF.11.8"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "keyVaultKeyExpiry",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('keyVaultKeyExpiryEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.7.13"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "keyVaultSecretExpiry",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/98728c90-32c7-4049-8429-847dc0f4fe37",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('keyVaultSecretExpiryEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.7.13"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storageSharedKeyDisabled",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54",
+                    "definitionVersion": "2.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storageSharedKeyDisabledEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.3.16"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "serviceBusLocalAuthDisabled",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/cfb11c26-f069-4c14-8e36-56c394dae5af",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('serviceBusLocalAuthDisabledEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.3.16"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "aiServicesLocalAuthDisabled",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/71ef260a-8f18-47b7-abcb-62d0673d94dc",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('aiServicesLocalAuthDisabledEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.3.16"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "subscriptionMaxThreeOwners",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4f11b553-d42e-4e3a-89be-32ca364cad4c",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('subscriptionMaxThreeOwnersEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.4.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "guestOwnersRemoved",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/339353f6-2387-4a45-abe4-7f529d121046",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('guestOwnersRemovedEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.4.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "vmJitNetworkAccess",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/b0f33259-77d7-4c9e-aac6-3aabcfae693c",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('vmJitNetworkAccessEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_BER.4.1.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "diagnosticSettings",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/7f89b1eb-583c-429a-8828-af049802c1d9",
+                    "definitionVersion": "2.*.*",
+                    "parameters": {
+                      "listOfResourceTypes": {
+                        "value": [
+                          "Microsoft.Storage/storageAccounts",
+                          "Microsoft.KeyVault/vaults",
+                          "Microsoft.Web/sites",
+                          "Microsoft.App/managedEnvironments",
+                          "Microsoft.Network/applicationGateways",
+                          "Microsoft.DBforPostgreSQL/flexibleServers"
+                        ]
+                      },
+                      "logsEnabled": {
+                        "value": true
+                      },
+                      "metricsEnabled": {
+                        "value": false
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.3.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "defenderForServers",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/4da35fc9-c9e7-4960-aec9-797fe7d9051d",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('defenderForServersEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.4.2",
+                      "BSI_GSPP_KONF.7.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "defenderForStorage",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/640d2586-54d2-465f-877f-9ffc1d2109f4",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('defenderForStorageEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.4.2",
+                      "BSI_GSPP_KONF.7.1"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "defenderForKeyVault",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/0e6763cc-5078-4e64-889d-ff4d9a839047",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('defenderForKeyVaultEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.4.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "defenderForResourceManager",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/c3d20c29-b36d-48fe-808b-99a87530ad99",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('defenderForResourceManagerEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.4.2"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "vmVulnerabilityAssessment",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/501541f7-f7e7-4cd6-868c-4190fdad3ac9",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('vmVulnerabilityAssessmentEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.5.3"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "systemUpdatesInstalled",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/f85bf3e0-d513-442e-89c3-1784ad63382b",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('systemUpdatesInstalledEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.5.10"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "periodicUpdateAssessment",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/bd876905-5b84-4f73-ab2d-2e7a7c4568d9",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('periodicUpdateAssessmentEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_DET.5.10"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "vmBackup",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/013e242c-8828-4970-87b3-ab247555486d",
+                    "definitionVersion": "3.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('vmBackupEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_NOT.4.4"
+                    ]
+                  },
+                  {
+                    "policyDefinitionReferenceId": "storageGeoRedundancy",
+                    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/bf045164-79ba-4215-8f95-f8048dc1780b",
+                    "definitionVersion": "1.*.*",
+                    "parameters": {
+                      "effect": {
+                        "value": "[[parameters('storageGeoRedundancyEffect')]"
+                      }
+                    },
+                    "groupNames": [
+                      "BSI_GSPP_NOT.4.12"
+                    ]
+                  }
+                ]
+              }
+            },
+            "initiative": "[variables('$fxv#0')]"
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Authorization/policySetDefinitions",
+              "apiVersion": "2025-01-01",
+              "name": "[variables('initiative').name]",
+              "properties": "[variables('initiative').properties]"
+            }
+          ],
+          "outputs": {
+            "id": {
+              "type": "string",
+              "metadata": {
+                "description": "Resource ID of the initiative, for assignments at this management group or below."
+              },
+              "value": "[extensionResourceId(managementGroup().id, 'Microsoft.Authorization/policySetDefinitions', variables('initiative').name)]"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Resources/deployments",
+      "apiVersion": "2025-04-01",
+      "name": "[format('ack-{0}', variables('baseline').name)]",
+      "location": "[deployment().location]",
+      "properties": {
+        "expressionEvaluationOptions": {
+          "scope": "inner"
+        },
+        "mode": "Incremental",
+        "parameters": {
+          "name": {
+            "value": "[variables('baseline').name]"
+          },
+          "displayName": {
+            "value": "[format('BSI Grundschutz++ baseline: {0}', parameters('archetype'))]"
+          },
+          "assignmentDescription": {
+            "value": "[variables('baseline').description]"
+          },
+          "policyDefinitionId": {
+            "value": "[reference(extensionResourceId(managementGroup().id, 'Microsoft.Resources/deployments', 'ack-bsi-initiative'), '2025-04-01').outputs.id.value]"
+          },
+          "parameters": {
+            "value": "[variables('baseline').parameters]"
+          },
+          "nonComplianceMessage": {
+            "value": "[format('Violates the BSI Grundschutz++ baseline of the {0} archetype. Request an exception through your exception process (BSI UMS.5.1, UMS.5.2).', parameters('archetype'))]"
+          },
+          "enforcementMode": {
+            "value": "[parameters('enforcementMode')]"
+          },
+          "metadata": {
+            "value": {
+              "source": "[format('kit/controls/profiles/{0}.profile.json', variables('baseline').profile)]"
+            }
+          }
+        },
+        "template": {
+          "$schema": "https://schema.management.azure.com/schemas/2019-08-01/managementGroupDeploymentTemplate.json#",
+          "contentVersion": "1.0.0.0",
+          "metadata": {
+            "_generator": {
+              "name": "bicep",
+              "version": "0.49.2.45890",
+              "templateHash": "12898996747342150933"
+            }
+          },
+          "parameters": {
+            "name": {
+              "type": "string",
+              "maxLength": 24,
+              "metadata": {
+                "description": "Assignment name; at most 24 characters at management-group scope."
+              }
+            },
+            "displayName": {
+              "type": "string"
+            },
+            "assignmentDescription": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "policyDefinitionId": {
+              "type": "string",
+              "metadata": {
+                "description": "Policy or initiative definition ID."
+              }
+            },
+            "definitionVersion": {
+              "type": "string",
+              "defaultValue": "",
+              "metadata": {
+                "description": "Version pattern for a built-in definition, e.g. 1.*.*; empty for the latest version."
+              }
+            },
+            "parameters": {
+              "type": "object",
+              "defaultValue": {},
+              "metadata": {
+                "description": "Assignment parameters as { name: { value: ... } }."
+              }
+            },
+            "overrides": {
+              "type": "array",
+              "defaultValue": [],
+              "metadata": {
+                "description": "Effect overrides, e.g. to audit selected policies of an initiative."
+              }
+            },
+            "nonComplianceMessage": {
+              "type": "string",
+              "defaultValue": ""
+            },
+            "enforcementMode": {
+              "type": "string",
+              "defaultValue": "Default",
+              "allowedValues": [
+                "Default",
+                "DoNotEnforce"
+              ],
+              "metadata": {
+                "description": "DoNotEnforce reports instead of denying."
+              }
+            },
+            "metadata": {
+              "type": "object",
+              "defaultValue": {}
+            }
+          },
+          "resources": [
+            {
+              "type": "Microsoft.Authorization/policyAssignments",
+              "apiVersion": "2025-01-01",
+              "name": "[parameters('name')]",
+              "properties": {
+                "displayName": "[parameters('displayName')]",
+                "description": "[parameters('assignmentDescription')]",
+                "policyDefinitionId": "[parameters('policyDefinitionId')]",
+                "definitionVersion": "[if(empty(parameters('definitionVersion')), null(), parameters('definitionVersion'))]",
+                "parameters": "[parameters('parameters')]",
+                "overrides": "[if(empty(parameters('overrides')), null(), parameters('overrides'))]",
+                "nonComplianceMessages": "[if(empty(parameters('nonComplianceMessage')), createArray(), createArray(createObject('message', parameters('nonComplianceMessage'))))]",
+                "enforcementMode": "[parameters('enforcementMode')]",
+                "metadata": "[parameters('metadata')]"
+              }
+            }
+          ],
+          "outputs": {
+            "id": {
+              "type": "string",
+              "value": "[extensionResourceId(managementGroup().id, 'Microsoft.Authorization/policyAssignments', parameters('name'))]"
+            }
+          }
+        }
+      },
+      "dependsOn": [
+        "[extensionResourceId(managementGroup().id, 'Microsoft.Resources/deployments', 'ack-bsi-initiative')]"
+      ]
+    }
+  ],
+  "outputs": {
+    "initiativeId": {
+      "type": "string",
+      "value": "[reference(extensionResourceId(managementGroup().id, 'Microsoft.Resources/deployments', 'ack-bsi-initiative'), '2025-04-01').outputs.id.value]"
+    },
+    "assignmentId": {
+      "type": "string",
+      "value": "[reference(extensionResourceId(managementGroup().id, 'Microsoft.Resources/deployments', format('ack-{0}', variables('baseline').name)), '2025-04-01').outputs.id.value]"
+    }
+  }
+}

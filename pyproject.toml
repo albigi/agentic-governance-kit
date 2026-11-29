@@ -1,0 +1,34 @@
+# uv workspace root of the Agentic Compliance Kit. Not a package: it pulls in the content CLI
+# (kit/tools/content) and the dev tools, so `uv run ack-kit-content ...` works after a clone.
+[project]
+name = "agentic-compliance-kit"
+version = "0.1.0"
+description = "BSI Grundschutz++ baselines in OSCAL, mapped to Azure Policy"
+requires-python = ">=3.12"
+dependencies = ["ack-kit-content"]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["kit/tools/content"]
+
+[tool.uv.sources]
+ack-kit-content = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ack_*"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib -q"
+testpaths = ["kit"]

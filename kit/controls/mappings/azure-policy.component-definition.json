@@ -1,0 +1,2240 @@
+{
+  "component-definition": {
+    "uuid": "00000000-0000-5222-be37-1b8605eda6ab",
+    "metadata": {
+      "title": "Azure implementation of the kit's Grundschutz++ controls",
+      "last-modified": "2026-11-24T00:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.1.3",
+      "props": [
+        {
+          "name": "azure-policy-commit",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "ef6a0f9af504ba0a6171aa4199a0d60065595675"
+        },
+        {
+          "name": "azure-policy-commit-date",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "2026-11-23"
+        }
+      ],
+      "remarks": "Source of truth for the control-to-policy mapping. kit/policy/bsi-initiative.json, kit/policy/bsi-assignments.json and azure-policy.md are generated from this file and the profiles (ack-kit-content generate). Policy versions were read from Azure/azure-policy at commit ef6a0f9af504ba0a6171aa4199a0d60065595675 (2026-11-23)."
+    },
+    "components": [
+      {
+        "uuid": "00000000-0000-5081-97a7-07ab5f375a53",
+        "type": "policy",
+        "title": "Subnets should be associated with a Network Security Group",
+        "description": "Azure Policy built-in definition, category Security Center, version 3.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/e71308d3-144b-4262-b144-efdc3cc90517"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "subnetsNsg"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_NetworkSecurityGroupsOnSubnets_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-52fe-a176-a27c3b5f7381",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy subnetsNsg.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5635-a565-2bf7915b62a9",
+                "control-id": "ARCH.2.1",
+                "description": "Every subnet has a network security group, so segments only talk through explicit rules."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-512f-8d51-65b26708b65c",
+        "type": "policy",
+        "title": "Storage accounts should disable public network access",
+        "description": "Azure Policy built-in definition, category Storage, version 1.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/b2982f36-99f2-4db5-8eff-283140c09693"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storagePublicNetworkAccess"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          },
+          {
+            "name": "deny-archetype",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "corp"
+          },
+          {
+            "name": "deny-archetype",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "confidential-corp"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/StoragePublicNetworkAccess_AuditDeny.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-58d6-bf26-05dacb7f5d06",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storagePublicNetworkAccess.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5bb2-a193-d4bbb8c944b6",
+                "control-id": "ARCH.2.2.1",
+                "description": "Storage accounts disable public network access; Deny where the archetype has no internet edge. Approved public-endpoint exceptions are granted as exemptions from this policy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-54c6-b27b-c4b7458b1c21",
+        "type": "policy",
+        "title": "Azure Key Vault should disable public network access",
+        "description": "Azure Policy built-in definition, category Key Vault, version 1.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/405c5871-3e91-4644-8a63-58e19d68ff5b"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "keyVaultPublicNetworkAccess"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Key Vault"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Key%20Vault/PublicNetworkAccess_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5419-ba38-416f186abdb3",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy keyVaultPublicNetworkAccess.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5f12-9fd2-f5d697369e22",
+                "control-id": "ARCH.2.2.1",
+                "description": "Key vaults disable public network access."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5397-829d-6e5adf3764f2",
+        "type": "policy",
+        "title": "Storage accounts should restrict network access",
+        "description": "Azure Policy built-in definition, category Storage, version 1.2.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/34c877ad-507e-4c82-993e-3452a6e0ad3c"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.2.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storageNetworkRestriction"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/Storage_NetworkAcls_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-54fe-a74d-7fc68572316e",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storageNetworkRestriction.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-53dc-9e63-744a5e50d617",
+                "control-id": "ARCH.5.1",
+                "description": "Storage accounts deny network access by default and allow only listed networks or IP ranges (the compensating allowlist for a public-endpoint exception)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5635-8e8c-c4ced255e34d",
+        "type": "policy",
+        "title": "Web Application Firewall (WAF) should be enabled for Application Gateway",
+        "description": "Azure Policy built-in definition, category Network, version 2.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/564feb30-bf6a-4854-b4bb-0d2d2d1e6c66"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "2.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "appGatewayWaf"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Network"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Network/WAF_AppGatewayEnabled_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-51f1-a60f-da5a8925c0fb",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy appGatewayWaf.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5d9a-92ed-f45b41504873",
+                "control-id": "ARCH.5.1.2",
+                "description": "Application gateways run a web application firewall against network-based attacks."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-58ba-b0ec-c98f3aa65e2c",
+        "type": "policy",
+        "title": "Azure DDoS Protection should be enabled",
+        "description": "Azure Policy built-in definition, category Security Center, version 3.0.1.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/a7aca53f-2ed4-4466-a25e-0b45ade68efd"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.1"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "ddosProtection"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_EnableDDoSProtection_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-59fb-a6e9-be639c24f2f9",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy ddosProtection.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-567a-a55b-b686376d6617",
+                "control-id": "ARCH.5.1.2",
+                "description": "Virtual networks with public IPs have Azure DDoS Protection."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-556a-b0cb-ee7978cd9fa4",
+        "type": "policy",
+        "title": "Management ports should be closed on your virtual machines",
+        "description": "Azure Policy built-in definition, category Security Center, version 3.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/22730e10-96f6-4aac-ad84-9383d35b5917"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "vmManagementPortsClosed"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_OpenManagementPortsOnVirtualMachines_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5f03-8f04-9d8dfad4e4ff",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy vmManagementPortsClosed.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5d44-8293-1540c8124557",
+                "control-id": "ARCH.5.1.6",
+                "description": "Management ports of virtual machines are not reachable directly."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5887-98f0-16e898723300",
+        "type": "policy",
+        "title": "Secure transfer to storage accounts should be enabled",
+        "description": "Azure Policy built-in definition, category Storage, version 2.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/404c3081-a854-4457-ae30-26a93ef643f9"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "2.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storageSecureTransfer"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/Storage_AuditForHTTPSEnabled_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-55d4-8f34-41e0141ec8f2",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storageSecureTransfer.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5392-81a2-7b277f67e791",
+                "control-id": "DLS.2.2",
+                "description": "Storage accounts accept encrypted transport only."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-585c-93d0-1f0027b4503a",
+        "type": "policy",
+        "title": "Storage accounts should have the specified minimum TLS version",
+        "description": "Azure Policy built-in definition, category Storage, version 1.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/fe83a0eb-a853-422d-aac2-1bffd182c5d0"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storageMinimumTls"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          },
+          {
+            "name": "policy-parameter",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "\"TLS1_2\"",
+            "class": "minimumTlsVersion"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/StorageAccountMinimumTLSVersion_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5bc4-8f4e-98be7dd1c29e",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storageMinimumTls.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5fdf-b9f1-c7d178bd2347",
+                "control-id": "DLS.2.2",
+                "description": "Storage accounts require TLS 1.2 or newer. Accounts that allow an older version, such as TLS 1.0, are reported against this control."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5ca2-96a8-d5cb053162b1",
+        "type": "policy",
+        "title": "App Service apps should only be accessible over HTTPS",
+        "description": "Azure Policy built-in definition, category App Service, version 4.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/a4af4a39-4135-47fb-b175-47fbdf85311d"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "4.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "appServiceHttpsOnly"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "App Service"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Disabled,Deny"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/App%20Service/Webapp_AuditHTTP_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-593c-b72d-8ceb7925224b",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy appServiceHttpsOnly.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5626-b5c3-a2f6c51a9c38",
+                "control-id": "KONF.2.2",
+                "description": "App Service apps serve HTTPS only."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-595f-aa53-bab377c7847f",
+        "type": "policy",
+        "title": "Container Apps should only be accessible over HTTPS",
+        "description": "Azure Policy built-in definition, category Container Apps, version 1.0.1.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/0e80e269-43a4-4ae9-b5bc-178126b8a5cb"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.1"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "containerAppsHttpsOnly"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Container Apps"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Container%20Apps/EnableHTTPS_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5e36-8e9c-9b80ef4cba1c",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy containerAppsHttpsOnly.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5d01-9b7e-8010a1174320",
+                "control-id": "KONF.2.2",
+                "description": "Container apps serve HTTPS only."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-542f-a421-41972e3e9318",
+        "type": "policy",
+        "title": "PostgreSQL flexible servers should be running TLS version 1.2 or newer",
+        "description": "Azure Policy built-in definition, category PostgreSQL, version 1.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/a43d5475-c569-45ce-a268-28fa79f4e87a"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "postgresTls12"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "PostgreSQL"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/PostgreSQL/FlexibleServers_MinTLS_AINE.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5f00-84c5-5e79a2a124cd",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy postgresTls12.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5708-89ed-b0b2b54de1f4",
+                "control-id": "KONF.2.2",
+                "description": "PostgreSQL flexible servers require TLS 1.2 or newer."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5cd8-a9c5-4b870ac385b1",
+        "type": "policy",
+        "title": "Storage accounts should use customer-managed key for encryption",
+        "description": "Azure Policy built-in definition, category Storage, version 1.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/6fac406b-40ca-413b-bf8e-0bf964659c25"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storageCmk"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/StorageAccountCustomerManagedKeyEnabled_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5e30-a0df-3e70ad7dc689",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storageCmk.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5e00-acd6-3fb4d45a4d57",
+                "control-id": "KONF.11.8",
+                "description": "Storage accounts encrypt data at rest with customer-managed keys (L2)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5a0d-ad2b-665f2195da5f",
+        "type": "policy",
+        "title": "PostgreSQL flexible servers should use customer-managed keys to encrypt data at rest",
+        "description": "Azure Policy built-in definition, category PostgreSQL, version 1.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/12c74c95-0efd-48da-b8d9-2a7d68470c92"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "postgresCmk"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "PostgreSQL"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/PostgreSQL/FlexibleServers_EnableCMK_AINE.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5b49-8739-d19e919f3184",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy postgresCmk.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5965-b3fd-dc72d1aa1a20",
+                "control-id": "KONF.11.8",
+                "description": "PostgreSQL flexible servers encrypt data at rest with customer-managed keys (L2)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5fa8-97e1-208a42fde4bb",
+        "type": "policy",
+        "title": "Virtual machines and virtual machine scale sets should have encryption at host enabled",
+        "description": "Azure Policy built-in definition, category Compute, version 1.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/fc4d8e41-e223-45ea-9bf5-eada37891d87"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "vmEncryptionAtHost"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Compute"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Compute/HostBasedEncryptionRequired_Deny.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5350-bca0-1dab1bcc09d7",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy vmEncryptionAtHost.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5aec-b400-6e6d303d6e9e",
+                "control-id": "KONF.11.8",
+                "description": "Virtual machines and scale sets encrypt temporary disks and caches at the host."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5755-bc15-94978dcd0fb5",
+        "type": "policy",
+        "title": "Key Vault keys should have an expiration date",
+        "description": "Azure Policy built-in definition, category Key Vault, version 1.0.2.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/152b15f7-8e1f-4c1f-ab71-8c010ba5dbc0"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.2"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "keyVaultKeyExpiry"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Key Vault"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Key%20Vault/Keys_ExpirationSet.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5d82-a094-0c3d969fb7d3",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy keyVaultKeyExpiry.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5932-968f-8863538ebd3c",
+                "control-id": "BER.7.13",
+                "description": "Key Vault keys carry an expiry date."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5998-8543-bc652db9aeaf",
+        "type": "policy",
+        "title": "Key Vault secrets should have an expiration date",
+        "description": "Azure Policy built-in definition, category Key Vault, version 1.0.2.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/98728c90-32c7-4049-8429-847dc0f4fe37"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.2"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "keyVaultSecretExpiry"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Key Vault"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Key%20Vault/Secrets_ExpirationSet.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-54c7-9913-f7332d29398c",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy keyVaultSecretExpiry.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5b45-9c9e-d210f4a1723e",
+                "control-id": "BER.7.13",
+                "description": "Key Vault secrets carry an expiry date."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-554d-9191-6e9a2b6300e8",
+        "type": "policy",
+        "title": "Storage accounts should prevent shared key access",
+        "description": "Azure Policy built-in definition, category Storage, version 2.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/8c6a50c6-9ffd-4ae7-986f-5fa6111f9a54"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "2.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storageSharedKeyDisabled"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/StorageAccountAllowSharedKeyAccess_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5b11-be6b-e0b62cad3aef",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storageSharedKeyDisabled.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-594f-8290-d8e514199ba5",
+                "control-id": "BER.3.16",
+                "description": "Storage accounts reject shared keys, so every access has a personal or workload identity (a compensating control for a public-endpoint exception)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-59c5-99cb-89e968a2e834",
+        "type": "policy",
+        "title": "Azure Service Bus namespaces should have local authentication methods disabled",
+        "description": "Azure Policy built-in definition, category Service Bus, version 1.0.1.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/cfb11c26-f069-4c14-8e36-56c394dae5af"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.1"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "serviceBusLocalAuthDisabled"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Service Bus"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Service%20Bus/DisableLocalAuth_AuditDeny.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5296-8a81-627529a0558b",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy serviceBusLocalAuthDisabled.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5990-91db-37578cd8c220",
+                "control-id": "BER.3.16",
+                "description": "Service Bus namespaces reject shared access keys."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-54c0-bbb4-26e8f6bcc839",
+        "type": "policy",
+        "title": "Azure AI Services resources should have key access disabled (disable local authentication)",
+        "description": "Azure Policy built-in definition, category Azure Ai Services, version 1.1.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/71ef260a-8f18-47b7-abcb-62d0673d94dc"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.1.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "aiServicesLocalAuthDisabled"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Azure Ai Services"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Azure%20Ai%20Services/DisableLocalAuth_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5698-9048-abcb645438fa",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy aiServicesLocalAuthDisabled.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-58ad-8cb3-d17ec1454e49",
+                "control-id": "BER.3.16",
+                "description": "Azure AI services reject API keys."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-50a9-9f51-6c1726dbc297",
+        "type": "policy",
+        "title": "A maximum of 3 owners should be designated for your subscription",
+        "description": "Azure Policy built-in definition, category Security Center, version 3.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/4f11b553-d42e-4e3a-89be-32ca364cad4c"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "subscriptionMaxThreeOwners"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_DesignateLessThanXOwners_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5b2a-9db4-26af04540d20",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy subscriptionMaxThreeOwners.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-50ad-b0a8-cddaae8781e8",
+                "control-id": "BER.4.1",
+                "description": "At most three owners per subscription."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5f5a-967d-a41033f0c8d2",
+        "type": "policy",
+        "title": "Guest accounts with owner permissions on Azure resources should be removed",
+        "description": "Azure Policy built-in definition, category Security Center, version 1.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/339353f6-2387-4a45-abe4-7f529d121046"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "guestOwnersRemoved"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_RemoveGuestAccountsWithOwnerPermissions_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5050-ab82-3b2aad2ecdb3",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy guestOwnersRemoved.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5846-b91b-1ab54ce62ecd",
+                "control-id": "BER.4.1",
+                "description": "No guest account holds owner rights."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-596d-967a-dc3232c8389c",
+        "type": "policy",
+        "title": "Management ports of virtual machines should be protected with just-in-time network access control",
+        "description": "Azure Policy built-in definition, category Security Center, version 3.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/b0f33259-77d7-4c9e-aac6-3aabcfae693c"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "vmJitNetworkAccess"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_JITNetworkAccess_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5806-8d40-42e1fa9d030d",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy vmJitNetworkAccess.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5ffa-a918-344ee5759a94",
+                "control-id": "BER.4.1.2",
+                "description": "Virtual machine management ports open just in time only."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-57ce-9f35-4ef16392120a",
+        "type": "policy",
+        "title": "Audit diagnostic setting for selected resource types",
+        "description": "Azure Policy built-in definition, category Monitoring, version 2.0.1.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/7f89b1eb-583c-429a-8828-af049802c1d9"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "2.0.1"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "diagnosticSettings"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Monitoring"
+          },
+          {
+            "name": "policy-parameter",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "[\"Microsoft.Storage/storageAccounts\", \"Microsoft.KeyVault/vaults\", \"Microsoft.Web/sites\", \"Microsoft.App/managedEnvironments\", \"Microsoft.Network/applicationGateways\", \"Microsoft.DBforPostgreSQL/flexibleServers\"]",
+            "class": "listOfResourceTypes"
+          },
+          {
+            "name": "policy-parameter",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "true",
+            "class": "logsEnabled"
+          },
+          {
+            "name": "policy-parameter",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "false",
+            "class": "metricsEnabled"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Monitoring/DiagnosticSettingsForTypes_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5658-82b5-2c26414452ae",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy diagnosticSettings.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5930-b8ae-b5003604bf89",
+                "control-id": "DET.3.2",
+                "description": "Listed resource types send logs to a diagnostic setting. Missing diagnostic settings are reported against this control."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-52dc-bff9-ed1c44f50552",
+        "type": "policy",
+        "title": "Azure Defender for servers should be enabled",
+        "description": "Azure Policy built-in definition, category Security Center, version 1.0.3.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/4da35fc9-c9e7-4960-aec9-797fe7d9051d"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.3"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "defenderForServers"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_EnableAdvancedThreatProtectionOnVM_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5585-aaf8-9548af28eccd",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy defenderForServers.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-586b-b564-1b1582fd91fe",
+                "control-id": "DET.4.2",
+                "description": "Defender for Servers detects attacks on machines."
+              },
+              {
+                "uuid": "00000000-0000-5ba2-99c2-2d291761f294",
+                "control-id": "KONF.7.1",
+                "description": "Defender for Servers includes real-time malware protection on machines."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-51c0-9031-7ed2d89b5c01",
+        "type": "policy",
+        "title": "Microsoft Defender for Storage should be enabled",
+        "description": "Azure Policy built-in definition, category Security Center, version 1.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/640d2586-54d2-465f-877f-9ffc1d2109f4"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "defenderForStorage"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/MDC_Microsoft_Defender_For_Storage_Full_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5ba3-875d-f3884bb64699",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy defenderForStorage.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5da2-b173-ab77e1c038e1",
+                "control-id": "DET.4.2",
+                "description": "Defender for Storage detects attacks on storage (a compensating control for a public-endpoint exception)."
+              },
+              {
+                "uuid": "00000000-0000-5a18-b0b9-766ecf3c9cd5",
+                "control-id": "KONF.7.1",
+                "description": "Defender for Storage scans uploads for malware."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-56ea-ac8f-d5143916d45a",
+        "type": "policy",
+        "title": "Azure Defender for Key Vault should be enabled",
+        "description": "Azure Policy built-in definition, category Security Center, version 1.0.3.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/0e6763cc-5078-4e64-889d-ff4d9a839047"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.3"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "defenderForKeyVault"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_EnableAdvancedThreatProtectionOnKeyVaults_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5721-8bca-c725d7337729",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy defenderForKeyVault.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5064-b962-04a9b786e414",
+                "control-id": "DET.4.2",
+                "description": "Defender for Key Vault detects unusual access to keys and secrets."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5567-ad33-200a91d35801",
+        "type": "policy",
+        "title": "Azure Defender for Resource Manager should be enabled",
+        "description": "Azure Policy built-in definition, category Security Center, version 1.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/c3d20c29-b36d-48fe-808b-99a87530ad99"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "defenderForResourceManager"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_EnableAzureDefenderOnResourceManager_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5e3f-ba6b-d1a745dbf469",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy defenderForResourceManager.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5094-9c70-e48b8bf90cf2",
+                "control-id": "DET.4.2",
+                "description": "Defender for Resource Manager detects suspicious management operations."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5b4f-913f-b0dc2e190c7c",
+        "type": "policy",
+        "title": "A vulnerability assessment solution should be enabled on your virtual machines",
+        "description": "Azure Policy built-in definition, category Security Center, version 3.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/501541f7-f7e7-4cd6-868c-4190fdad3ac9"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "vmVulnerabilityAssessment"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_ServerVulnerabilityAssessment_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5fa7-8064-8f54d366fd09",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy vmVulnerabilityAssessment.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5ff8-85c5-19c79b4042b3",
+                "control-id": "DET.5.3",
+                "description": "Virtual machines run a vulnerability assessment."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5961-8146-9d1e877ba10a",
+        "type": "policy",
+        "title": "System updates should be installed on your machines (powered by Update Center)",
+        "description": "Azure Policy built-in definition, category Security Center, version 1.0.1.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/f85bf3e0-d513-442e-89c3-1784ad63382b"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.1"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "systemUpdatesInstalled"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Security Center"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Security%20Center/ASC_MissingSystemUpdatesV2_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5c23-ba36-fe0a07369dc4",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy systemUpdatesInstalled.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5170-8b83-ffb02e4016f9",
+                "control-id": "DET.5.10",
+                "description": "Machines have missing system updates installed."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5d1e-ac63-cf8a27c58c47",
+        "type": "policy",
+        "title": "Machines should be configured to periodically check for missing system updates",
+        "description": "Azure Policy built-in definition, category Azure Update Manager, version 3.10.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/bd876905-5b84-4f73-ab2d-2e7a7c4568d9"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.10.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "periodicUpdateAssessment"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Azure Update Manager"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Deny,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Azure%20Update%20Manager/AzUpdateMgmtCenter_AutoAssessmentMode_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5f40-9e9f-7922d75b494a",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy periodicUpdateAssessment.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5066-b190-00f42843606c",
+                "control-id": "DET.5.10",
+                "description": "Machines check for missing updates periodically."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-576d-97f7-0aaf8ec938fb",
+        "type": "policy",
+        "title": "Azure Backup should be enabled for Virtual Machines",
+        "description": "Azure Policy built-in definition, category Backup, version 3.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/013e242c-8828-4970-87b3-ab247555486d"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "3.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "vmBackup"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Backup"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "AuditIfNotExists"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Backup/VirtualMachines_EnableAzureBackup_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5e85-a852-13bbf7e6d800",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy vmBackup.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5b80-8e05-e35ed4d8e992",
+                "control-id": "NOT.4.4",
+                "description": "Virtual machines are backed up by Azure Backup."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5ec8-8c57-ac750bc93b03",
+        "type": "policy",
+        "title": "Geo-redundant storage should be enabled for Storage Accounts",
+        "description": "Azure Policy built-in definition, category Storage, version 1.0.0.",
+        "props": [
+          {
+            "name": "policy-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policyDefinitions/bf045164-79ba-4215-8f95-f8048dc1780b"
+          },
+          {
+            "name": "policy-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.0.0"
+          },
+          {
+            "name": "policy-reference-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "storageGeoRedundancy"
+          },
+          {
+            "name": "policy-category",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Storage"
+          },
+          {
+            "name": "effects-allowed",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit,Disabled"
+          },
+          {
+            "name": "audit-effect",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "Audit"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policyDefinitions/Storage/GeoRedundant_StorageAccounts_Audit.json",
+            "rel": "reference",
+            "text": "Definition in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5e6f-905d-be2c26f06fd3",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Azure Policy storageGeoRedundancy.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-52b3-a0f7-21ca9252bef1",
+                "control-id": "NOT.4.12",
+                "description": "Storage accounts replicate to a second region (within Germany: Germany West Central and Germany North are a region pair)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5824-bee3-aabac71bd063",
+        "type": "policy",
+        "title": "Sovereignty Baseline - Global Policies",
+        "description": "Sovereign Landing Zone built-in initiative, version 1.2.0. Assigned at the landing-zone root management group with effect Deny and allowed locations germanywestcentral and germanynorth. Not part of the BSI initiative.",
+        "props": [
+          {
+            "name": "policy-set-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policySetDefinitions/c1cbff38-87c0-4b9f-9f70-035c7a3b5523"
+          },
+          {
+            "name": "policy-set-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.2.0"
+          },
+          {
+            "name": "slz-initiative",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "global"
+          },
+          {
+            "name": "assignment-scope",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "root"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policySetDefinitions/Regulatory%20Compliance/MCfS_Sovereignty_Baseline_Global_Policies.json",
+            "rel": "reference",
+            "text": "Initiative in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5bdc-bb98-8e978112e831",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Sovereignty Baseline - Global Policies.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5707-8955-c6494dd57cda",
+                "control-id": "BES.2.2",
+                "description": "Resources and resource groups may only be created in Germany West Central and Germany North (L1, Deny at the landing-zone root management group). Documents and enforces where data lives."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5781-9459-3b7babcb7626",
+        "type": "policy",
+        "title": "Sovereignty Baseline - Confidential Policies",
+        "description": "Sovereign Landing Zone built-in initiative, version 1.2.0. Assigned to the confidential-corp, confidential-online and governance management groups with effect Audit; allowed resource types and VM sizes are overridden to Audit.",
+        "props": [
+          {
+            "name": "policy-set-definition-id",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "/providers/Microsoft.Authorization/policySetDefinitions/03de05a4-c324-4ccd-882f-a814ea8ab9ea"
+          },
+          {
+            "name": "policy-set-definition-version",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "1.2.0"
+          },
+          {
+            "name": "slz-initiative",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "confidential"
+          },
+          {
+            "name": "assignment-scope",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "confidential-corp"
+          },
+          {
+            "name": "assignment-scope",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "confidential-online"
+          },
+          {
+            "name": "assignment-scope",
+            "ns": "https://schemas.ack.example/ns/oscal",
+            "value": "governance"
+          }
+        ],
+        "links": [
+          {
+            "href": "https://github.com/Azure/azure-policy/blob/ef6a0f9af504ba0a6171aa4199a0d60065595675/built-in-policies/policySetDefinitions/Regulatory%20Compliance/MCfS_Sovereignty_Baseline_Confidential_Policies.json",
+            "rel": "reference",
+            "text": "Initiative in Azure/azure-policy"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5c75-b217-66c33d5b9aa4",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Sovereignty Baseline - Confidential Policies.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5aa2-a82d-f8d812a8ad4c",
+                "control-id": "KONF.6.1.2",
+                "description": "Only confidential-computing resource types and VM sizes (L3); assigned with an Audit override for those two members, so other resource types still deploy and are reported as non-compliant."
+              },
+              {
+                "uuid": "00000000-0000-585f-91b5-3ef57b06de78",
+                "control-id": "KONF.11.8",
+                "description": "Customer-managed keys for backup, disks, SQL, AKS and storage scopes (L2) in the confidential archetypes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5d4d-b9b4-ef333278260d",
+        "type": "service",
+        "title": "Microsoft Entra Conditional Access",
+        "description": "Tenant-wide Conditional Access policy that requires multifactor authentication for every user. Azure Policy cannot enforce sign-in rules, so the evidence is the exported policy.",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5145-9b17-e5548ec171b3",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Microsoft Entra Conditional Access.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5501-9b06-fd826f202a3c",
+                "control-id": "DLS.2.1",
+                "description": "A Conditional Access policy requires MFA for all users and all cloud apps; break-glass accounts are excluded and monitored."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-57ab-9581-057e906dfe07",
+        "type": "service",
+        "title": "Microsoft Entra Privileged Identity Management",
+        "description": "Eligible instead of permanent assignments for privileged Azure and Entra roles, with approval and a maximum activation time.",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5d87-84ef-295fb7c48522",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Microsoft Entra Privileged Identity Management.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5e1f-9fdf-2a46b74741e0",
+                "control-id": "BER.4.1.2",
+                "description": "Privileged roles are eligible only and activated just in time for at most eight hours."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-59d5-b87d-329542bf4038",
+        "type": "service",
+        "title": "ACK approval service",
+        "description": "The platform's approval service: risk rating, approval rules and the required GitHub check (docs/architecture.md, Approvals).",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-57ca-bb9d-6d7feb9313f0",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by ACK approval service.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-55f7-a985-d3554b77760b",
+                "control-id": "UMS.5.1",
+                "description": "Every exception needs an approver with the SecurityOfficer role; high risk also needs a second, distinct FederalSecurityOfficer. Agents cannot approve."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-512d-b592-9c7529fdc979",
+        "type": "process-procedure",
+        "title": "ACK exception manager and exemptions as code",
+        "description": "Exception lifecycle from request to expiry: risk assessment, approval, an Azure Policy exemption as code with an expiry date, and an entry in the plan of action and milestones.",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-57e5-8ebc-2c026b8c8163",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by ACK exception manager and exemptions as code.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-5fc6-9bf1-b924d8807a57",
+                "control-id": "UMS.5.2",
+                "description": "Each exception is a reviewed pull request with risk statement, compensating controls, expiry and owner; the exemption-expiry job warns 30, 7 and 0 days ahead."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5c78-bf85-47bc2544369c",
+        "type": "service",
+        "title": "ACK evidence sealer and evidence vault",
+        "description": "Hash-chained decision records in immutable blob storage (docs/architecture.md, Deterministic services).",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5ecb-af31-3913f1be9a6b",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by ACK evidence sealer and evidence vault.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-54fb-8557-481f8d933c70",
+                "control-id": "DET.3.7",
+                "description": "Decision records and compliance snapshots are hash-chained and kept in immutable storage, so tampering is evident."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "00000000-0000-5d3a-8459-f4b8512b585b",
+        "type": "process-procedure",
+        "title": "Contractual data location and jurisdiction",
+        "description": "Procurement and legal review: Microsoft Products and Services Data Protection Addendum and EU Data Boundary commitments, checked by the customer before onboarding (unverified: the kit does not review contract terms).",
+        "control-implementations": [
+          {
+            "uuid": "00000000-0000-5f48-bd2c-c84b43901b1e",
+            "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+            "description": "Controls implemented by Contractual data location and jurisdiction.",
+            "implemented-requirements": [
+              {
+                "uuid": "00000000-0000-522e-b762-a563993ef1ac",
+                "control-id": "BES.2.3",
+                "description": "The contract fixes EU data location and the applicable jurisdiction; the Germany-only location rule (BES.2.2) narrows it technically."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

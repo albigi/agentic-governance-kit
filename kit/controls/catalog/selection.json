@@ -1,0 +1,56 @@
+{
+  "$comment": "Input to `ack-kit-content extract`. Lists the BSI Grundschutz++ controls in the kit subset, their C5:2026 cross-references (kit work, inferred) and why each is in. BSI texts, parameters and ISO/IT-Grundschutz references come from the pinned BSI files, never from here.",
+  "source": {
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+    "repository": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek",
+    "commit": "dc44ea4fb5815ef84b941a8b5bcc4eaf363daf35",
+    "commit_date": "2026-11-23",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "catalog": "control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json",
+    "mappings": {
+      "iso27001-2022": "control_layer/Mappings/ISO-27001-zu-GSpp/ISO27001-AnnexA-to-GS++-mapping_collection.json",
+      "it-grundschutz-2023": "control_layer/Mappings/IT-GS2023-zu-GSpp/ITGS-to-GS++-mapping_collection.json"
+    }
+  },
+  "c5": {
+    "title": "Cloud Computing Compliance Criteria Catalogue (C5:2026)",
+    "publisher": "Bundesamt für Sicherheit in der Informationstechnik (BSI)",
+    "version": "1.0.2",
+    "published": "2026-04-07",
+    "url": "https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/ComplianceControlsCatalogue/2026/C5_2026.pdf",
+    "license": "CC BY-ND 4.0: the kit cites criterion IDs only, never criterion text"
+  },
+  "output": {
+    "version": "0.1.0",
+    "last_modified": "2026-11-24T00:00:00Z"
+  },
+  "controls": [
+    { "id": "BES.2.2", "c5": ["PSS-12", "GC-01"], "why": "Data residency: L1 allowed locations (Germany only)" },
+    { "id": "BES.2.3", "c5": ["GC-01"], "why": "Contractual jurisdiction and data location for very high protection needs" },
+    { "id": "ARCH.2.1", "c5": ["COS-06", "COS-01"], "why": "Network segmentation for internal workloads" },
+    { "id": "ARCH.2.2.1", "c5": ["COS-04", "COS-01"], "why": "No public endpoints on data services; a common exemption request" },
+    { "id": "ARCH.5.1", "c5": ["COS-01", "COS-04"], "why": "Restricted inbound connections, e.g. a compensating IP allowlist" },
+    { "id": "ARCH.5.1.2", "c5": ["COS-01", "COS-03"], "why": "WAF and DDoS protection for internet-facing archetypes" },
+    { "id": "ARCH.5.1.6", "c5": ["COS-05"], "why": "No direct management ports" },
+    { "id": "DLS.2.2", "c5": ["CRY-04", "COS-08"], "why": "Transport encryption; TLS downgrades are a common drift" },
+    { "id": "KONF.2.2", "c5": ["CRY-01", "CRY-04"], "why": "HTTPS and TLS 1.2 on app and database services" },
+    { "id": "KONF.11.8", "c5": ["CRY-05", "CRY-19"], "why": "Encryption at rest with customer-managed keys (L2)" },
+    { "id": "BER.7.13", "c5": ["CRY-07", "CRY-17"], "why": "Key and secret expiry" },
+    { "id": "DLS.2.1", "c5": ["IAM-08", "PSS-05"], "why": "MFA, enforced by Entra Conditional Access, not Azure Policy" },
+    { "id": "BER.3.16", "c5": ["IAM-08"], "why": "No shared keys or local accounts; a common compensating control" },
+    { "id": "BER.4.1", "c5": ["IAM-02", "IAM-06"], "why": "Least privilege on subscriptions" },
+    { "id": "BER.4.1.2", "c5": ["IAM-06"], "why": "Just-in-time privileged access for very high protection needs" },
+    { "id": "DET.3.2", "c5": ["OPS-10", "OPS-12", "OPS-14"], "why": "Diagnostic logging; missing logs are a common drift" },
+    { "id": "DET.3.7", "c5": ["OPS-15", "OPS-14"], "why": "Tamper-evident decision log: the platform's evidence vault" },
+    { "id": "DET.4.2", "c5": ["OPS-13"], "why": "Automated attack detection with Defender for Cloud; a common compensating control" },
+    { "id": "DET.5.3", "c5": ["OPS-25"], "why": "Vulnerability scanning for internal workloads" },
+    { "id": "DET.5.10", "c5": ["OPS-27", "OPS-28"], "why": "Timely patching" },
+    { "id": "KONF.7.1", "c5": ["OPS-04", "OPS-05"], "why": "Malware scanning (Defender for Storage and Servers)" },
+    { "id": "KONF.6.1.2", "c5": ["OPS-32", "OPS-33"], "why": "Isolation by confidential computing (L3)" },
+    { "id": "NOT.4.4", "c5": ["OPS-06"], "why": "Automated backup" },
+    { "id": "NOT.4.12", "c5": ["OPS-09"], "why": "Geo-redundancy for high availability needs" },
+    { "id": "UMS.5.1", "c5": ["OIS-09"], "why": "Exception approval: the platform's two-person approval" },
+    { "id": "UMS.5.2", "c5": ["OIS-09"], "why": "Exception documentation: exemptions as code with expiry" }
+  ]
+}

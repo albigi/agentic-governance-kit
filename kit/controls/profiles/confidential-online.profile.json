@@ -1,0 +1,121 @@
+{
+  "profile": {
+    "uuid": "00000000-0000-56ff-8f8f-e8f9013af82a",
+    "metadata": {
+      "title": "BSI-Basislinie für den Archetyp Confidential Online",
+      "last-modified": "2026-11-24T00:00:00Z",
+      "version": "0.1.0",
+      "oscal-version": "1.1.3",
+      "props": [
+        {
+          "name": "archetype",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "confidential_online"
+        },
+        {
+          "name": "management-group",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "confidential-online"
+        },
+        {
+          "name": "protection-need",
+          "ns": "https://schemas.ack.example/ns/oscal",
+          "value": "very_high"
+        }
+      ],
+      "remarks": "Sensitive personal data or critical services, internet-facing. Parameter values are examples for a German federal authority; set your own."
+    },
+    "imports": [
+      {
+        "href": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "BES.2.2",
+              "BES.2.3",
+              "ARCH.2.1",
+              "ARCH.2.2.1",
+              "ARCH.5.1",
+              "ARCH.5.1.2",
+              "ARCH.5.1.6",
+              "DLS.2.2",
+              "KONF.2.2",
+              "KONF.11.8",
+              "BER.7.13",
+              "DLS.2.1",
+              "BER.3.16",
+              "BER.4.1",
+              "BER.4.1.2",
+              "DET.3.2",
+              "DET.3.7",
+              "DET.4.2",
+              "DET.5.3",
+              "DET.5.10",
+              "KONF.7.1",
+              "KONF.6.1.2",
+              "NOT.4.4",
+              "NOT.4.12",
+              "UMS.5.1",
+              "UMS.5.2"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    },
+    "modify": {
+      "set-parameters": [
+        {
+          "param-id": "ber.4.1.2-prm1",
+          "values": [
+            "privilegierte Azure- und Entra-Rollen (Owner, Contributor, User Access Administrator, Global Administrator) über Entra Privileged Identity Management"
+          ]
+        },
+        {
+          "param-id": "det.3.2-prm1",
+          "values": [
+            "365 Tage"
+          ]
+        },
+        {
+          "param-id": "det.4.2-prm1",
+          "values": [
+            "Microsoft Defender for Cloud"
+          ]
+        },
+        {
+          "param-id": "dls.2.2-prm1",
+          "values": [
+            "TLS 1.2 oder höher, Cipher-Suites nach BSI TR-02102-2"
+          ]
+        },
+        {
+          "param-id": "konf.2.2-prm1",
+          "values": [
+            "TLS 1.2 oder höher, Cipher-Suites nach BSI TR-02102-2"
+          ]
+        },
+        {
+          "param-id": "konf.6.1.2-prm1",
+          "values": [
+            "Anwendungen mit sehr hohem Schutzbedarf in der Vertraulichkeit (Confidential Computing)"
+          ]
+        },
+        {
+          "param-id": "not.4.4-prm1",
+          "values": [
+            "Azure Backup"
+          ]
+        },
+        {
+          "param-id": "ums.5.1-prm1",
+          "values": [
+            "Sicherheitsbeauftragte oder Sicherheitsbeauftragter der Institution; bei hohem Risiko zusätzlich die oder der IT-Sicherheitsbeauftragte des Bundes als zweite Person (Vier-Augen-Prinzip)"
+          ]
+        }
+      ]
+    }
+  }
+}

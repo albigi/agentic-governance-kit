@@ -1,0 +1,49 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  content:
+    name: OSCAL content, generated files, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet uv
+      - run: uv sync --quiet
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run ack-kit-content validate
+      - run: uv run ack-kit-content generate --check
+      - run: uv run pytest
+
+  bicep:
+    name: Bicep build, lint and template sync
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: az bicep install
+      - name: Build and lint
+        run: |
+          az bicep build --file kit/policy/main.bicep --stdout > /dev/null
+          output=$(az bicep lint --file kit/policy/main.bicep 2>&1)
+          echo "$output"
+          if grep -qE 'Warning|Error' <<< "$output"; then exit 1; fi
+      - name: The Deploy to Azure template matches kit/policy/main.bicep
+        run: |
+          strip='walk(if type == "object" then del(._generator) else . end)'
+          az bicep build --file kit/policy/main.bicep --stdout | jq -S "$strip" > /tmp/built.json
+          jq -S "$strip" kit/policy/azuredeploy.json > /tmp/committed.json
+          diff -u /tmp/committed.json /tmp/built.json || {
+            echo "::error file=kit/policy/azuredeploy.json::Stale. Run az bicep build --file kit/policy/main.bicep --outfile kit/policy/azuredeploy.json"
+            exit 1
+          }
