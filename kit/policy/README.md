@@ -39,7 +39,7 @@ az deployment mg create --management-group-id <your-mg> --location germanywestce
   --template-file kit/policy/main.bicep --parameters archetype=corp
 ```
 
-Needs Owner on the management group, or Resource Policy Contributor plus `Microsoft.Resources/deployments/*` there: the role covers policy definitions and assignments but not template deployments ([Microsoft Learn, Azure built-in roles for Management and governance](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/management-and-governance#resource-policy-contributor), read 2026-11-27). Compliance results appear after the next evaluation cycle; `az policy state trigger-scan` starts one for the current subscription.
+Needs Owner or Resource Policy Contributor on the management group. Resource Policy Contributor covers policy definitions, assignments and template deployments (`Microsoft.Resources/deployments/*`) ([Microsoft Learn, Azure built-in roles for Management and governance](https://learn.microsoft.com/azure/role-based-access-control/built-in-roles/management-and-governance#resource-policy-contributor), read 2026-11-28). Compliance results appear after the next evaluation cycle; `az policy state trigger-scan` starts one for the current subscription.
 
 Not deployed: the SLZ assignments and the other archetypes. Deploy again at another group with another `archetype`, or wire your own tree from `bsi-assignments.json`.
 

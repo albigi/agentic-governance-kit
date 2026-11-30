@@ -8,11 +8,11 @@ First release.
 
 | Added | What |
 |---|---|
-| Catalogue | 26 BSI Grundschutz++ controls in 8 groups, from BSI's OSCAL catalogue at commit `dc44ea4f`, BSI text unchanged, with C5:2026 and ISO 27001 references |
+| Catalog | 26 BSI Grundschutz++ controls in 8 groups, from BSI's OSCAL catalog at commit `dc44ea4f`, BSI text unchanged, with C5:2026 and ISO 27001 references |
 | Profiles | 5 OSCAL baselines, one per Sovereign Landing Zone archetype: public, corp, online, confidential-corp, confidential-online |
 | Mapping | An OSCAL component definition: 33 built-in policies for a reference set of Azure services, the Sovereign Landing Zone initiatives, Entra, services and processes |
 | Azure Policy | Generated initiative `ack-bsi-grundschutz-plus-plus`, per-archetype assignments, and a report-only Deploy to Azure template for one management group |
 | Tooling | `ack-kit-content` to extract, validate and generate, with tests and CI |
-| Docs | The article *Deterministic core, agentic edge*, and the agent test on the 26 controls |
+| Docs | The article *Which compliance controls actually need an AI agent?*, and the agent test on the 26 controls |
 
 [1.0.0]: https://github.com/albigi/agentic-governance-kit/releases/tag/v1.0.0
