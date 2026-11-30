@@ -39,6 +39,13 @@ def test_uuids_are_unique_kit_placeholders():
     assert validate.uuid_problems() == []
 
 
+def test_every_oscal_file_carries_the_release_version():
+    documents = validate.oscal_documents()
+    assert validate.version_problems(documents) == []
+    documents["corp.profile.json"]["profile"]["metadata"]["version"] = "0.0.0"
+    assert [p.split(":")[0] for p in validate.version_problems(documents)] == ["corp.profile.json"]
+
+
 @pytest.mark.skipif(not ID_ALLOWLIST.exists(), reason="monorepo-only ID allowlist")
 def test_public_policy_ids_are_allowlisted(content):
     assert validate.allowlist_problems(content) == []

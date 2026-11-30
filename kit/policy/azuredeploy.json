@@ -5,7 +5,7 @@
     "_generator": {
       "name": "bicep",
       "version": "0.49.2.45890",
-      "templateHash": "12038572128552414677"
+      "templateHash": "15001173198275468305"
     }
   },
   "parameters": {
@@ -694,7 +694,7 @@
             "_generator": {
               "name": "bicep",
               "version": "0.49.2.45890",
-              "templateHash": "10781101796021934050"
+              "templateHash": "2056131777925809446"
             }
           },
           "variables": {
@@ -707,7 +707,7 @@
                 "policyType": "Custom",
                 "metadata": {
                   "category": "Regulatory Compliance",
-                  "version": "0.1.0",
+                  "version": "1.0.0",
                   "source": "kit/controls/mappings/azure-policy.component-definition.json"
                 },
                 "parameters": {

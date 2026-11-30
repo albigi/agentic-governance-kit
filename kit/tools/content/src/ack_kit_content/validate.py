@@ -27,6 +27,20 @@ def schema_problems() -> list[str]:
     return [f"{name} {e}" for name, doc in oscal_documents().items() for e in oscal.errors(doc)]
 
 
+def version_problems(documents: dict[str, dict] | None = None) -> list[str]:
+    """One release, one version: every OSCAL file carries the catalogue's version."""
+    documents = documents or oscal_documents()
+    versions = {
+        name: next(iter(d.values()))["metadata"]["version"] for name, d in documents.items()
+    }
+    expected = versions[CATALOG.name]
+    return [
+        f"{name}: version {v}, expected {expected} as in the catalogue"
+        for name, v in versions.items()
+        if v != expected
+    ]
+
+
 def uuid_problems() -> list[str]:
     problems = []
     seen: Counter[str] = Counter()
@@ -125,6 +139,7 @@ def problems() -> list[str]:
     content = load()
     return (
         schema_problems()
+        + version_problems()
         + uuid_problems()
         + catalog_problems(content)
         + profile_problems(content)

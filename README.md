@@ -99,6 +99,25 @@ az policy assignment delete --name bsi-corp --scope /providers/Microsoft.Managem
 az policy set-definition delete --name ack-bsi-grundschutz-plus-plus --management-group <your-mg>
 ```
 
+## How to pin a version?
+The button above always deploys the latest `main`. To stay on a tested state, pin a release: every release is a `vMAJOR.MINOR.PATCH` tag, listed in the [changelog](CHANGELOG.md). The OSCAL files and the deployed initiative (`metadata.version`) carry the same number, so Azure shows which release you assigned.
+
+| Pin with | How, e.g. for v1.0.0 |
+|---|---|
+| Azure Portal | [Deploy v1.0.0 to Azure](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Falbigi%2Fagentic-governance-kit%2Fv1.0.0%2Fkit%2Fpolicy%2Fazuredeploy.json): the button's link with `main` replaced by the tag |
+| Az CLI | `--template-uri https://raw.githubusercontent.com/albigi/agentic-governance-kit/v1.0.0/kit/policy/azuredeploy.json` instead of `--template-file` |
+| Your own IaC or OSCAL tools | `git clone --branch v1.0.0 --depth 1 https://github.com/albigi/agentic-governance-kit`, or a Git submodule at the tag |
+
+Versions follow [Semantic Versioning](https://semver.org) and Azure Policy's own rules for initiatives (see [Sources](#sources)):
+
+| Release | When |
+|---|---|
+| Major, e.g. 2.0.0 | Something you may depend on breaks: a control, profile, OSCAL UUID, initiative, assignment, policy reference ID or parameter is renamed or removed; a policy denies by default; a built-in moves to a new major version |
+| Minor, e.g. 1.1.0 | Controls, policies, profiles or parameter values are added or changed, without breaking the above |
+| Patch, e.g. 1.0.1 | Text, documentation or metadata only |
+
+A tag pins the kit, not Microsoft's built-ins: the initiative pins each built-in to its major version (`definitionVersion`, e.g. `1.*.*`), so minor and patch updates of a built-in still apply.
+
 ## Customizations
 
 Python 3.12 and [uv](https://docs.astral.sh/uv/) are required. Run from the repository root.
@@ -157,6 +176,7 @@ Should the kit prove useful, we might consider mapping **all Grundschutz++ contr
 | OSCAL v1.1.3 | NIST, 2024-11-26 | https://github.com/usnistgov/OSCAL/releases/tag/v1.1.3 |
 | Azure Policy built-ins, commit `ef6a0f9a` | Microsoft, 2026-11-23 | https://github.com/Azure/azure-policy |
 | Deploy to Azure button | Microsoft Learn, updated 2026-06-26 | https://learn.microsoft.com/azure/azure-resource-manager/templates/deploy-to-azure-button |
+| Initiative versioning (major, minor, patch) | Microsoft Learn, updated 2026-09-18 | https://learn.microsoft.com/azure/governance/policy/concepts/initiative-definition-structure#version |
 
 ## Contributions
 Issues and pull requests welcome.

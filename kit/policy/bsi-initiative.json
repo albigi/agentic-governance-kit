@@ -7,7 +7,7 @@
     "policyType": "Custom",
     "metadata": {
       "category": "Regulatory Compliance",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "source": "kit/controls/mappings/azure-policy.component-definition.json"
     },
     "parameters": {
