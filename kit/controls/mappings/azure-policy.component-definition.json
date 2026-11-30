@@ -2158,18 +2158,18 @@
       {
         "uuid": "00000000-0000-59d5-b87d-329542bf4038",
         "type": "service",
-        "title": "ACK approval service",
-        "description": "The platform's approval service: risk rating, approval rules and the required GitHub check (docs/architecture.md, Approvals).",
+        "title": "Exception approval service",
+        "description": "A service that rates each exception's risk by rule and records its approval by a named person. The kit names this role; your organisation provides it.",
         "control-implementations": [
           {
             "uuid": "00000000-0000-57ca-bb9d-6d7feb9313f0",
             "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
-            "description": "Controls implemented by ACK approval service.",
+            "description": "Controls implemented by Exception approval service.",
             "implemented-requirements": [
               {
                 "uuid": "00000000-0000-55f7-a985-d3554b77760b",
                 "control-id": "UMS.5.1",
-                "description": "Every exception needs an approver with the SecurityOfficer role; high risk also needs a second, distinct FederalSecurityOfficer. Agents cannot approve."
+                "description": "An exception takes effect only after a person in the authorising role approves it; high risk also needs a second, distinct approver. Agents cannot approve."
               }
             ]
           }
@@ -2178,18 +2178,18 @@
       {
         "uuid": "00000000-0000-512d-b592-9c7529fdc979",
         "type": "process-procedure",
-        "title": "ACK exception manager and exemptions as code",
-        "description": "Exception lifecycle from request to expiry: risk assessment, approval, an Azure Policy exemption as code with an expiry date, and an entry in the plan of action and milestones.",
+        "title": "Exception register and exemptions as code",
+        "description": "Exception lifecycle from request to expiry: risk assessment, approval, an Azure Policy exemption as code with an expiry date, and an entry in the plan of action and milestones. The kit names this process; your organisation provides it.",
         "control-implementations": [
           {
             "uuid": "00000000-0000-57e5-8ebc-2c026b8c8163",
             "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
-            "description": "Controls implemented by ACK exception manager and exemptions as code.",
+            "description": "Controls implemented by Exception register and exemptions as code.",
             "implemented-requirements": [
               {
                 "uuid": "00000000-0000-5fc6-9bf1-b924d8807a57",
                 "control-id": "UMS.5.2",
-                "description": "Each exception is a reviewed pull request with risk statement, compensating controls, expiry and owner; the exemption-expiry job warns 30, 7 and 0 days ahead."
+                "description": "Each exception is a reviewed pull request with risk statement, compensating controls, expiry and owner; the owner is warned before it expires."
               }
             ]
           }
@@ -2198,13 +2198,13 @@
       {
         "uuid": "00000000-0000-5c78-bf85-47bc2544369c",
         "type": "service",
-        "title": "ACK evidence sealer and evidence vault",
-        "description": "Hash-chained decision records in immutable blob storage (docs/architecture.md, Deterministic services).",
+        "title": "Tamper-evident evidence store",
+        "description": "Hash-chained decision records in immutable blob storage. The kit names this role; your organisation provides it.",
         "control-implementations": [
           {
             "uuid": "00000000-0000-5ecb-af31-3913f1be9a6b",
             "source": "../catalog/bsi-grundschutz-plus-plus.subset.catalog.json",
-            "description": "Controls implemented by ACK evidence sealer and evidence vault.",
+            "description": "Controls implemented by Tamper-evident evidence store.",
             "implemented-requirements": [
               {
                 "uuid": "00000000-0000-54fb-8557-481f8d933c70",

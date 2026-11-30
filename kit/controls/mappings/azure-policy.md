@@ -8,8 +8,8 @@ Profiles: P = public, C = corp, O = online, CC = confidential-corp, CO = confide
 
 | Control | Title | P | C | O | CC | CO | Implemented by | C5:2026 (inferred) | ISO 27001:2022 |
 |---|---|---|---|---|---|---|---|---|---|
-| UMS.5.1 | Autorisierung von Ausnahmen | x | x | x | x | x | ACK approval service | OIS-09 | - |
-| UMS.5.2 | Dokumentation von Ausnahmen | x | x | x | x | x | ACK exception manager and exemptions as code | OIS-09 | - |
+| UMS.5.1 | Autorisierung von Ausnahmen | x | x | x | x | x | Exception approval service | OIS-09 | - |
+| UMS.5.2 | Dokumentation von Ausnahmen | x | x | x | x | x | Exception register and exemptions as code | OIS-09 | - |
 | BES.2.2 | Dokumentation des Rechtsraums und der Datenlokation | x | x | x | x | x | Sovereignty Baseline - Global Policies | PSS-12, GC-01 | 5.23, 5.34 |
 | BES.2.3 | Vereinbarung des Rechtsraums und der Datenlokation |  |  |  | x | x | Contractual data location and jurisdiction | GC-01 | 5.23, 5.34 |
 | DLS.2.1 | Mehr-Faktor-Authentifizierung | x | x | x | x | x | Microsoft Entra Conditional Access | IAM-08, PSS-05 | - |
@@ -26,7 +26,7 @@ Profiles: P = public, C = corp, O = online, CC = confidential-corp, CO = confide
 | NOT.4.4 | Automatische Datensicherung |  | x | x | x | x | `vmBackup` | OPS-06 | 8.13 |
 | NOT.4.12 | Georedundanz |  |  |  | x | x | `storageGeoRedundancy` | OPS-09 | - |
 | DET.3.2 | Protokollierung in IT-Systemen | x | x | x | x | x | `diagnosticSettings` | OPS-10, OPS-12, OPS-14 | 8.15 |
-| DET.3.7 | Revisionssicherheit |  | x |  | x | x | ACK evidence sealer and evidence vault | OPS-15, OPS-14 | - |
+| DET.3.7 | Revisionssicherheit |  | x |  | x | x | Tamper-evident evidence store | OPS-15, OPS-14 | - |
 | DET.4.2 | Automatische Angriffserkennung | x | x | x | x | x | `defenderForServers`, `defenderForStorage`, `defenderForKeyVault`, `defenderForResourceManager` | OPS-13 | 8.16 |
 | DET.5.3 | Schwachstellenscans |  | x |  | x | x | `vmVulnerabilityAssessment` | OPS-25 | 8.8 |
 | DET.5.10 | Zeitnahes Patchmanagement | x | x | x | x | x | `systemUpdatesInstalled`, `periodicUpdateAssessment` | OPS-27, OPS-28 | 8.8 |
@@ -85,7 +85,7 @@ AINE = AuditIfNotExists. `Audit (fixed)` = the definition has no effect paramete
 | Sovereignty Baseline - Confidential Policies | policy | KONF.6.1.2, KONF.11.8 |
 | Microsoft Entra Conditional Access | service | DLS.2.1 |
 | Microsoft Entra Privileged Identity Management | service | BER.4.1.2 |
-| ACK approval service | service | UMS.5.1 |
-| ACK exception manager and exemptions as code | process-procedure | UMS.5.2 |
-| ACK evidence sealer and evidence vault | service | DET.3.7 |
+| Exception approval service | service | UMS.5.1 |
+| Exception register and exemptions as code | process-procedure | UMS.5.2 |
+| Tamper-evident evidence store | service | DET.3.7 |
 | Contractual data location and jurisdiction | process-procedure | BES.2.3 |

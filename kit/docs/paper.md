@@ -18,7 +18,7 @@ This article makes three claims and ships one kit.
 | 2 | **OSCAL is the contract.** Catalogue, baselines and the control-to-policy mapping live in NIST's machine-readable format, and Azure Policy is generated from them | One source that tools, auditors and agents read and CI can test |
 | 3 | **Fix the source, not the resource.** Every change, an agent's included, lands as a pull request to infrastructure code | Drift that does not come back; agents with no write access |
 
-The **[Agentic Governance Kit](https://github.com/albigi/agentic-governance-kit)** is the deterministic core behind claims 1 and 2: 26 BSI Grundschutz++ controls in OSCAL, five landing-zone baselines, a mapping to 33 Azure Policy built-ins, and a template that assigns them to a management group in one click, report-only. It was built for German federal requirements and is illustrated here with a fictional federal ministry; the method fits any estate with a machine-readable control catalogue.
+The **[Agentic Governance Kit](https://github.com/albigi/agentic-governance-kit)** is the deterministic core behind claims 1 and 2: 26 BSI Grundschutz++ controls in OSCAL, five landing-zone baselines, a mapping to 33 Azure Policy built-ins for the services of one reference workload, and a template that assigns them to a management group in one click, report-only. It was built for German federal requirements and is illustrated here with a fictional federal ministry; the method fits any estate with a machine-readable control catalogue.
 
 ## 1. The bottleneck is proof, not policy
 

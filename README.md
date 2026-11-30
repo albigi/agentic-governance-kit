@@ -6,8 +6,6 @@ The main idea is to **ground agentic judgements in a curated, traceable set of p
 
 **Read the article:** [*Deterministic core, agentic edge*](kit/docs/paper.md) explains why the kit exists, how the controls map to Azure Policy, and where AI agents belong in cloud governance.
 
-Curated by **Alessandro Bigi**, Cloud Solution Architect at Microsoft, with the help of AI.
-
 > [!IMPORTANT]
 > **This is not a compliance or auditing tool.** It does not assess, audit, certify or attest conformity with IT-Grundschutz, Grundschutz++, C5 or any other standard, and nothing it produces is audit evidence. It is a reference implementation of how controls can be written as code. Not an official BSI or Microsoft product.
 
@@ -20,7 +18,7 @@ The button deploys one custom initiative and one assignment at the management gr
 | Problem | What the kit does |
 |---|---|
 | German public bodies work to BSI IT-Grundschutz. Its successor, Grundschutz++, is published by BSI as machine-readable OSCAL JSON. | Keeps BSI's own format and text, so every step from control to policy effect is a diff-ready file. |
-| Azure Policy has (as of November 2026, see [Sources](#sources)) no built-in initiative for Grundschutz++. | Maps 26 controls to 33 built-in policies, the Sovereign Landing Zone initiatives, Entra, services and processes. |
+| Azure Policy has (as of November 2026, see [Sources](#sources)) no built-in initiative for Grundschutz++. | Maps 26 controls to 33 built-in policies (for a reference set of Azure services, see [Limitations](#limitations)), the Sovereign Landing Zone initiatives, Entra, services and processes. |
 | One baseline does not fit every workload: an application handling public data needs fewer controls than one handling confidential data. | Defines one OSCAL profile per Sovereign Landing Zone archetype, which sets the effect of every policy. |
 | Rules provide determinism, which helps agents ground their decision making. | Classifies every control as enforce, detect, judge or decide: [18 of 26 need no model](kit/docs/agent-test-sample.md). |
 
@@ -128,16 +126,18 @@ Not production-ready, on purpose:
 | Shortcut | Production would |
 |---|---|
 | 26 of the Grundschutz++ controls: a reference sample covering every way of implementing a control | Use the full catalogue and BSI's own baselines once published |
+| Built-in policies only for the services of one reference workload: Storage, Key Vault, PostgreSQL flexible server, VMs, App Service, Container Apps, Service Bus, AI Services, Application Gateway | Map, per control, the built-ins of every service in use, e.g. customer-managed keys for SQL Database or Cosmos DB |
 | C5:2026 references are the kit's inference | Use an official mapping, once BSI publishes one |
 | One Deny; every other policy only reports | Move to Deny per control after a reporting period |
 | No deployIfNotExists or modify policies, so no managed identity | Add both, with a least-privilege role assignment |
 | The button assigns one archetype at one group; the SLZ assignments and the full tree are generated but not deployed | Loop over `kit/policy/bsi-assignments.json` in your own landing-zone deployment |
 | Services and processes are named, not modelled as OSCAL system security plans | Add a system security plan per landing zone |
+| The exception approval service, exception register and tamper-evident evidence store are roles the mapping names; the kit does not ship them | Provide your own; the [article](kit/docs/paper.md) describes one design |
 | Parameter values are examples for a German federal authority | Set your own |
 | Initiative and group names use BSI's German titles | Translate if your teams need it |
 
 ## What's next?
-Should the kit prove useful, we might consider mapping **all Grundschutz++ controls** to Azure, not only this 26-control sample, and aligning the profiles with BSI's own baselines once they are published. Tell us in an [issue](https://github.com/albigi/agentic-governance-kit/issues) whether that would help you, and which controls matter most.
+Should the kit prove useful, we might consider mapping **all Grundschutz++ controls** to every relevant Azure service, not only this 26-control sample and its reference services, and aligning the profiles with BSI's own baselines once they are published. Tell us in an [issue](https://github.com/albigi/agentic-governance-kit/issues) whether that would help you, and which controls matter most.
 
 ## Licence
 
