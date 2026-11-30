@@ -60,7 +60,7 @@ The OSCAL files are the source of truth; everything generated from them is check
 | [`kit/controls/mappings`](kit/controls/mappings) | Which built-in policy, SLZ initiative, service or process implements each control; [readable table](kit/controls/mappings/azure-policy.md) | OSCAL component definition |
 | [`kit/policy`](kit/policy) | Generated initiative and per-archetype effects; Bicep modules; the one-click template | JSON, Bicep, ARM |
 | [`kit/tools/content`](kit/tools/content) | `ack-kit-content`: extract from BSI, validate against the NIST schemas, generate | Python |
-| [`kit/docs`](kit/docs) | The article, and the agent test on the 26 controls | Markdown |
+| [`kit/docs`](kit/docs) | The article, and the rule-or-judgment test on the 26 controls | Markdown |
 
 Details: [controls](kit/controls/README.md), [policy](kit/policy/README.md).
 
@@ -155,6 +155,17 @@ Not production-ready, on purpose:
 | The exception approval service, exception register and tamper-evident evidence store are roles the mapping names; the kit does not ship them | Provide your own; the [article](kit/docs/paper.md) describes one design |
 | Parameter values are examples for a German federal authority | Set your own |
 | Initiative and group names use BSI's German titles | Translate if your teams need it |
+
+## How to apply the method?
+The kit covers steps 1 to 3 today; the [article](kit/docs/paper.md) describes steps 4 and 5.
+
+1. **Classify before you build.** Run the [rule-or-judgment test](kit/docs/agent-test-sample.md) over your catalog's cloud-relevant requirements. The judge class is your agent backlog; the rest is policy work.
+2. **Write the contract.** Keep catalog, baselines and the control-to-policy mapping as OSCAL in a repository with CI, and generate Azure Policy from it.
+3. **Push the core down.** Assign the baselines at management-group scope, report-only first, so a hundred subscriptions add no work.
+4. **Add agents only at the edge.** One identity, one tool allowlist, one output schema and one golden set per agent. No Azure write permission.
+5. **Route every change through a pull request,** with risk rated by rule and approvals bound to the commit.
+
+To start, clone the kit, or deploy a baseline to a test management group in report-only mode and see which resources it flags.
 
 ## What comes next?
 Should the kit prove useful, we might consider mapping **all Grundschutz++ controls** to every relevant Azure service, not only this 26-control sample and its reference services, and aligning the profiles with BSI's own baselines once they are published. Tell us in an [issue](https://github.com/albigi/agentic-governance-kit/issues) whether that would help you, and which controls matter most.

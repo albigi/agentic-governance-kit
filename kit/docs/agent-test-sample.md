@@ -1,4 +1,4 @@
-# The agent test on a reference sample of 26 controls
+# The rule-or-judgment test on a reference sample of 26 controls
 
 ## Key findings
 

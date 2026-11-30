@@ -1,40 +1,40 @@
 # Which compliance controls actually need an AI agent?
 **A test for sizing the agent layer, applied to BSI Grundschutz++ and Azure Policy as code**
 
-## Introduction
-
-To help accelerate governance operations, agents should be placed where the waiting is, rather than where the rules are.
+Put AI agents where the waiting is, not where the rules are.
 
 In a regulated Azure estate, most governance work is rules. When Azure Policy runs a rule, the check is cheap, instant and auditable. An AI agent running the same rule adds only cost and doubt. The bottleneck is everything rules alone cannot settle:
 - deciding what an application needs
 - weighing an exception
-- writing the narrative an auditor reads, etc.
+- writing the narrative an auditor reads
 
-Teams spend most of their time on that work, and waiting times build up to weeks. This is where AI agents can greatly help.
+Teams wait weeks for that work.
 
-This article makes three claims and analyzes them using one kit as lens and testing ground.
+This article makes three claims and analyzes them using one kit as a lens and testing ground.
 
-| # | Claim | Kit's outcome |
+| # | Claim | What it gives you |
 |---|---|---|
 | 1 | Every control requirement is enforce, detect, judge or decide. Only *judge* needs a model | A way to size the agent layer before building it. In the kit's 26-control sample, 18 controls need no model at all. |
 | 2 | Catalog, baselines and the control-to-policy mapping live in NIST's machine-readable format (OSCAL), and Azure Policy is generated from them. | One source that tools, auditors and agents read and CI can test, automatically. |
-| 3 | Every change, an agent's included, lands as a pull request to infrastructure as code. | Changes land as pull requests, so drift does not resurface. Agents need no write access. |
+| 3 | Every change, an agent's included, lands as a pull request to infrastructure as code. | Drift fixed at the source does not come back; agents need no write access. |
 
 The [**Agentic Governance Kit**](https://github.com/albigi/agentic-governance-kit) is the deterministic core behind claims 1 and 2: 26 BSI Grundschutz++ controls in OSCAL, five landing-zone baselines, a mapping to 33 Azure Policy built-ins for the services of one reference workload, and a template that assigns them to a management group in one click, report-only.
 
 It is currently built for German federal requirements and illustrated with a fictional federal ministry. The method fits any estate with a machine-readable control catalog, irrespective of the underlying regulatory framework.
 
-## 1. Policies are not the bottleneck
+## 1. Policies are not the bottleneck; decisions are
 
-In the worked example, a fictional federal ministry is moving legacy applications to sovereign Azure landing zones. Legacy hosting costs millions a year, so every month the last application stays is a missed saving. The platform team must make decisions and prove that every change is safe. Audits take a lot of time and effort, and so do exceptions. Change is slow, and difficult to track and organize.
+In the worked example, a fictional federal ministry is moving legacy applications to sovereign Azure landing zones. Legacy hosting costs millions a year, so every month the last application stays is a missed saving. The platform team must make decisions and prove that every change is safe.
 
-Writing policies is easy; knowing which ones to apply is not. A policy that denies public network access on storage takes a dozen lines. Deciding that a grant portal holding personal data needs the internet-facing *Online* archetype, a specific control set and a privacy impact assessment takes lots of discussions and whiteboard sessions. The hard cases, with high protection needs and thin documentation, sit on the critical path for the migration.
+Writing policies is easy; knowing which ones to apply is not. A policy that denies public network access on storage takes a dozen lines. Deciding that a grant portal holding personal data needs the internet-facing *Online* archetype, a specific control set and a privacy impact assessment takes workshops. The hard cases, with high protection needs and thin documentation, sit on the critical path for the migration.
 
-The rules are also bound to move faster. BSI now publishes Grundschutz++, the successor to the IT-Grundschutz compendium, as machine-readable OSCAL with rolling updates, and it is certifiable from 2027-01-01 [S1, S2]. C5:2026 applies from 2027-06-01 [S3], and federal bodies must obtain C5 evidence for external cloud services [S4]. Since the NIS2 implementation law, BSI standards bind the federal administration [S5]. Meanwhile the German public sector lacks about 39,000 IT professionals [S6]. Hiring will not close that gap, nor is it a sustainable strategy in the medium to long term.
+The rules are also bound to move faster. BSI now publishes Grundschutz++, the successor to the IT-Grundschutz compendium, as machine-readable OSCAL with rolling updates, and it is certifiable from 2027-01-01 [S1, S2]. C5:2026 applies from 2027-06-01 [S3], and federal bodies must obtain C5 evidence for external cloud services [S4]. Since the NIS2 implementation law, BSI standards bind the federal administration [S5]. Meanwhile a 2023 estimate puts the German public sector's shortfall at about 39,000 IT professionals [S6]. Hiring will not close that gap, nor is it a sustainable strategy in the medium to long term.
 
-## 2. The agent test
+Mapping a continuously updated catalog by hand does not scale, and an agent for everything puts a model where a rule belongs.
 
-A component is an agent only if a model adds judgment, language or synthesis. A deterministic workflow is a service, and it should be called so. Applied to control requirements, the test yields four classes.
+## 2. Only judgment needs a model
+
+A component is an agent only if a model adds judgment, language or synthesis. A deterministic workflow is a service, and it should be called so. Applied to control requirements, this rule-or-judgment test yields four classes.
 
 ```mermaid
 flowchart TD
@@ -68,9 +68,9 @@ The test was run over the kit's 26 Grundschutz++ controls, classifying each part
 | Judge | 6 | 23 % | KONF.11.8, encrypt sensitive data at rest: which data is sensitive is a judgment |
 | Decide | 2 | 8 % | UMS.5.1, exceptions are authorized by a named role |
 
-The result: 18 of the 26 controls do not require a model at all.
+The result: 18 of the 26 controls do not require a model at all. If your agent layer is larger than your judge class, you are paying a model to run rules.
 
-Additionally, the six judge controls all have a part that Policy enforces or detects. KONF.11.8 (*Konfiguration für Anwendungen KANN schützenswerte Daten bei der Speicherung (at-rest) verschlüsseln,* application configuration MAY encrypt sensitive data at rest) shows the split well:
+The six judge controls all have a part that Policy enforces or detects. KONF.11.8 (*Konfiguration für Anwendungen KANN schützenswerte Daten bei der Speicherung (at-rest) verschlüsseln,* application configuration MAY encrypt sensitive data at rest) shows the split well:
 - Customer-managed keys and encryption at host are rules, which Policy denies or audits per resource.
 - Which data counts as *schützenswert* is a judgment. An agent drafts the application's protection need from its profile, and a person reviews it.
 - The reviewed result picks the archetype, and so the baseline. Policy then enforces that baseline, and the judgment itself never touches a resource.
@@ -82,7 +82,7 @@ Additionally, the six judge controls all have a part that Policy enforces or det
 
 Agents need a control language they can read, auditors one they trust, and the pipeline one it can test. OSCAL, NIST's open format for catalogs, baselines, implementations and assessments, serves all three [S8].
 
-At the time of writing, Azure Policy has no built-in initiative covering Grundschutz++, although BSI has published it in machine-readable format since September 2025 [S2]. Similarly, Defender for Cloud publishes no standard for C5 or IT-Grundschutz, and the sovereignty policy portfolios cover Germany only marginally, through an EU-wide NIS2 set in preview [S9, S10, S11] *(inferred from the published lists)*. Purview Compliance Manager does have a C5 template [S12], useful as a cross-check.
+Azure Policy has no built-in initiative for Grundschutz++ yet [S9]. Similarly, Defender for Cloud publishes no standard for C5 or IT-Grundschutz, and the sovereignty policy portfolios cover Germany only marginally, through an EU-wide NIS2 set in preview [S10, S11]. Purview Compliance Manager does have a C5 template [S12], useful as a cross-check.
 
 The kit fills the gap with three kinds of OSCAL file and one generator.
 
@@ -108,7 +108,7 @@ flowchart LR
 | Generate | None | The initiative with one effect parameter per policy, the assignment parameters per archetype, and a readable mapping table |
 | Deploy | None | A Bicep template that assigns one archetype's baseline to a management group |
 
-The mapping is a plain OSCAL component per built-in policy, with a few properties the generator reads. For example:
+The mapping is a plain OSCAL component per built-in policy, with a few properties the generator reads. For example (abridged):
 
 ```json
 {
@@ -131,14 +131,12 @@ The mapping is a plain OSCAL component per built-in policy, with a few propertie
 
 ### What the contract enables
 
-Adopting a standard format has several advantages.
-
 - **Each archetype's baseline sets every policy's effect.** For each archetype, the generator gives every policy one of three effects:
     - `Disabled`, if the archetype's baseline contains none of the controls the policy implements;
     - `Deny`, if the mapping lists the archetype under `deny-archetype`;
     - otherwise its audit effect, `Audit` or `AuditIfNotExists`.
 
-  A baseline is therefore just a list of control IDs, and tightening a policy from audit to deny is a one-line pull request that a security officer can read. Today the initiative denies one thing: public network access on storage, in Corp and Confidential Corp, the archetypes without an internet edge. Everything else audits during a reporting period.
+    A baseline is therefore just a list of control IDs, and tightening a policy from audit to deny is a one-line pull request that a security officer can read. Today the initiative denies one thing: public network access on storage, in Corp and Confidential Corp, the archetypes without an internet edge. Everything else audits during a reporting period.
 
 - **Nothing that reaches Azure is written by hand.** CI validates every file against NIST's OSCAL 1.1.3 schemas, then checks the cross-references: every profile control exists, every open parameter is set, every control is implemented somewhere. It also fails if a generated file is stale or if the one-click template no longer matches its Bicep source.
 
@@ -151,13 +149,13 @@ Adopting a standard format has several advantages.
     - the tamper-proof log by an evidence sealer
     - the provider contract by a process
 
-  An auditor sees each gap and its owner immediately, in the same file as the policies.
+    An auditor sees each gap and its owner immediately, in the same file as the policies.
 
 - **It runs in one click and blocks nothing.** The template creates one custom initiative and one assignment at the management group you pick, in `DoNotEnforce` mode, so the first deployment only reports. Azure Policy itself is free on Azure resources [S13]. The repository has a Deploy to Azure button [S14], and removal takes two CLI commands.
 
 - **The tools read OSCAL, whatever the framework.** Another catalog needs a new selection, new profiles and a new mapping, but no new code. The kit has only been run on Grundschutz++, so this is a design claim *(inferred)*.
 
-## 4. Architecture: deterministic core, agentic edge
+## 4. Agents propose, people decide
 
 The kit is the deterministic core. Around it, a reference architecture adds a thin layer of deterministic services and a few read-only agents. The kit does not ship this layer; this section describes its design.
 
@@ -215,13 +213,20 @@ The architecture follows five design rules.
 
 **4. Fix the source, not the resource.** Policy can remediate a resource in place [S19], but in an estate run from code the next deployment re-applies the template and the drift comes back. So Policy keeps remediating the resource, and the drift-triage agent drafts the fix to the IaC code behind it. Resource changes surface in minutes [S20] and Policy state events in up to twenty [S21], so the agent drafts on the fast path and merges only after Policy confirms.
 
-**5. The governance layer is held to its own rules.** Profiled like any other application, it gets the archetype its protection need calls for, because a tampered decision log would give false assurance everywhere.
+**5. The governance layer is held to its own rules.** Profiled like any other application, it lands in a confidential archetype, because a tampered decision log would give false assurance everywhere.
 
 ### Testing the agents
 
-Agents in audit scope are measured like any other control. Each has a golden set of fictional cases with known answers. Any change to its instructions, model or tools runs the set in CI, and the change merges only if the results stay within the agent's thresholds, with zero safety failures. Because Microsoft's AI Red Teaming Agent runs its agent scenarios single-turn and in English only [S23], a custom attack set was written: 24 injections, 16 in German, hidden in CMDB rows, questionnaires, exception justifications, resource tags and catalog entries. Live results are pending, so this article claims none.
+Agents in audit scope are measured like any other control. Each has a golden set of fictional cases with known answers. Any change to its instructions, model or tools runs the set in CI, and the change merges only if the results stay within the agent's thresholds, with zero safety failures. Because Microsoft's AI Red Teaming Agent runs its agent scenarios single-turn and in English only [S23], the design adds a custom attack set: 24 injections, 16 in German, hidden in CMDB rows, questionnaires, exception justifications, resource tags and catalog entries. Live results are pending, so this article claims none.
 
-## 5. When not to use this approach
+## 5. Gaps, workarounds and when not to use this
+
+| Gap | Workaround |
+|---|---|
+| Azure has no Grundschutz++ mapping [S9] | A mapping in OSCAL, from which Azure Policy is generated |
+| Managed guardrails do not screen MCP tool responses [S17] | Prompt Shields pre-scan; schema-validated outputs |
+| Agent red teaming is English-only [S23] | A custom attack set, 16 of 24 injections in German |
+| Policy events are too slow to show a fix in one conversation [S21] | Fast path from resource changes; merge only on Policy confirmation |
 
 | Situation | Why it does not pay |
 |---|---|
@@ -231,7 +236,7 @@ Agents in audit scope are measured like any other control. Each has a golden set
 | No infrastructure-as-code discipline | "Fix the source" needs a source; such estates get Policy remediation only |
 | Everything must be generally available | Agent guardrails [S17] and the confidential sovereign initiative [S22] are in preview at the time of writing |
 
-> Under the EU AI Act, the risk class follows the use, not the technology. The high-risk uses it lists are decisions about people, such as hiring or access to public services, and safety components of products or critical infrastructure [S26]. Agents that draft assessments of cloud resources for a person to review are neither, so they are likely not high-risk. Where a use does qualify, the high-risk duties apply from 2027-12-02 [S25]. The design meets two of them either way: it logs every decision and keeps a person in the loop.
+> Under the EU AI Act, the risk class follows the use, not the technology. The high-risk uses it lists are decisions about people, such as hiring or access to public services, and safety components of products or critical infrastructure [S26]. Agents that draft assessments of cloud resources for a person to review are neither, so they are likely not high-risk. Where a use does qualify, the high-risk duties apply from 2027-12-02 [S25]. Either way, the design logs every decision and keeps a person in the loop.
 
 ## Sources
 
@@ -244,10 +249,10 @@ Checked 2026-11-24 unless noted. Dates are page, post or commit dates.
 | S3 | C5:2026 applies from 2027-06-01 | BSI, 2026-11-04 (v1.0.0: 2026-04-07) | https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/CloudComputing/ComplianceControlsCatalogue/2026/C5_2026.pdf |
 | S4 | Federal bodies must obtain C5 evidence for external cloud services | BSI, 2022-12-15 | https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Mindeststandards/Mindeststandard_Nutzung_externer_Cloud-Dienste_Version_2_1.pdf |
 | S5 | NIS2 implementation law in force; BSI standards binding on federal bodies | BSI, 2025-12-05; § 44 BSIG | https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2025/251205_NIS-2-Umsetzungsgesetz_in_Kraft.html; https://www.gesetze-im-internet.de/bsig_2025/__44.html |
-| S6 | German public sector short of about 39,000 IT professionals | McKinsey, 2023-01-25 | https://www.mckinsey.de/news/presse/2023-01-25-it-talent-im-public-sector |
+| S6 | German public sector short of about 39,000 IT professionals | McKinsey, 2023-01-25 | https://www.mckinsey.com/de/news/presse/2023-01-25-it-talent-im-public-sector |
 | S7 | Azure Policy effects: deny, modify, deployIfNotExists, audit | Microsoft Learn, 2025-03-04 | https://learn.microsoft.com/azure/governance/policy/concepts/effect-basics |
 | S8 | OSCAL layers and models; the kit validates against v1.1.3 | NIST, undated; v1.1.3 released 2024-11-26 | https://pages.nist.gov/OSCAL/learn/concepts/layer/; https://github.com/usnistgov/OSCAL/releases/tag/v1.1.3 |
-| S9 | No C5 or IT-Grundschutz built-in initiative in Azure Policy; the kit pins commit `ef6a0f9a` | Microsoft (GitHub), 2026-11-23 | https://github.com/Azure/azure-policy |
+| S9 | No Grundschutz++, C5 or IT-Grundschutz built-in initiative in Azure Policy; the kit pins commit `ef6a0f9a` | Microsoft (GitHub), 2026-11-23 | https://github.com/Azure/azure-policy |
 | S10 | No C5 standard in Defender for Cloud | Microsoft Learn, 2026-06-17 | https://learn.microsoft.com/azure/defender-for-cloud/concept-regulatory-compliance-standards |
 | S11 | Sovereignty policy portfolios: national and framework sets, an EU-wide NIS2 set in preview, none for German frameworks | Microsoft (GitHub), checked 2026-11-30 | https://github.com/Azure/cloud-for-sovereignty-policy-portfolio |
 | S12 | C5 template in Purview Compliance Manager | Microsoft Learn, 2026-06-25 | https://learn.microsoft.com/purview/compliance-manager-regulations-list |

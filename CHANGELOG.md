@@ -13,6 +13,6 @@ First release.
 | Mapping | An OSCAL component definition: 33 built-in policies for a reference set of Azure services, the Sovereign Landing Zone initiatives, Entra, services and processes |
 | Azure Policy | Generated initiative `ack-bsi-grundschutz-plus-plus`, per-archetype assignments, and a report-only Deploy to Azure template for one management group |
 | Tooling | `ack-kit-content` to extract, validate and generate, with tests and CI |
-| Docs | The article *Which compliance controls actually need an AI agent?*, and the agent test on the 26 controls |
+| Docs | The article *Which compliance controls actually need an AI agent?*, and the rule-or-judgment test on the 26 controls |
 
 [1.0.0]: https://github.com/albigi/agentic-governance-kit/releases/tag/v1.0.0
