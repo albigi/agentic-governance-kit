@@ -108,7 +108,7 @@ flowchart LR
 | Generate | None | The initiative with one effect parameter per policy, the assignment parameters per archetype, and a readable mapping table |
 | Deploy | None | A Bicep template that assigns one archetype's baseline to a management group |
 
-The mapping is a plain OSCAL component per built-in policy, with a few properties the generator reads. For example (abridged):
+The mapping is a plain OSCAL component per built-in policy, with a few properties the generator reads. For example:
 
 ```json
 {
