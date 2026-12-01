@@ -4,7 +4,7 @@ It shows why agentic governance needs a rule-based, deterministic core, with Ger
 
 The main idea is to **ground agentic judgments in a curated, traceable set of policies** derived straight from the regulatory controls: rules settle whatever a rule can, so agents are left with only the judgments.
 
-**Read the article:** [*Which compliance controls actually need an AI agent?*](kit/docs/paper.md) explains why the kit exists, how the controls map to Azure Policy, and where AI agents belong in cloud governance.
+**Read the article:** [*Agentic governance for compliance control: a worked example*](kit/docs/paper.md) explains why the kit exists, how the controls map to Azure Policy, and where AI agents belong in cloud governance.
 
 > [!IMPORTANT]
 > **This is not a compliance or auditing tool.** It does not assess, audit, certify or attest conformity with IT-Grundschutz, Grundschutz++, C5 or any other standard, and nothing it produces is audit evidence. It is a reference implementation of how controls can be written as code. Not an official BSI or Microsoft product.

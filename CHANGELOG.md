@@ -2,6 +2,13 @@
 
 Notable changes per release, newest first. Versions follow [Semantic Versioning](https://semver.org); the README says [what counts as major, minor or patch](README.md#how-to-pin-a-version).
 
+## [Unreleased]
+
+| Changed | What |
+|---|---|
+| Docs | The article now matches the version submitted to the Microsoft Tech Community: new title *Agentic governance for compliance control: a worked example*, unnumbered sections and reworded text. Controls, profiles, mapping and generated policy are unchanged. |
+| README | The article link carries the new title |
+
 ## [1.0.0] - 2026-11-30
 
 First release.
@@ -15,4 +22,5 @@ First release.
 | Tooling | `ack-kit-content` to extract, validate and generate, with tests and CI |
 | Docs | The article *Which compliance controls actually need an AI agent?*, and the rule-or-judgment test on the 26 controls |
 
+[Unreleased]: https://github.com/albigi/agentic-governance-kit/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/albigi/agentic-governance-kit/releases/tag/v1.0.0

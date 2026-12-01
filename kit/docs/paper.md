@@ -1,40 +1,44 @@
-# Which compliance controls actually need an AI agent?
-**A test for sizing the agent layer, applied to BSI Grundschutz++ and Azure Policy as code**
+# Agentic governance for compliance control: a worked example
+**Which controls actually need an AI agent? A test for sizing the agent layer, applied to BSI Grundschutz++ and Azure Policy as code.**
 
-Put AI agents where the waiting is, not where the rules are.
-
-In a regulated Azure estate, most governance work is rules. When Azure Policy runs a rule, the check is cheap, instant and auditable. An AI agent running the same rule adds only cost and doubt. The bottleneck is everything rules alone cannot settle:
+In a regulated Azure estate, most governance work is rules. When Azure Policy runs a rule, the check is cheap, instant and auditable [S13]. An AI agent running the same checks adds only cost and doubt. The bottleneck is everything rules alone cannot settle:
 - deciding what an application needs
 - weighing an exception
 - writing the narrative an auditor reads
 
-Teams wait weeks for that work.
+Teams can wait weeks for that work.
 
-This article makes three claims and analyzes them using one kit as a lens and testing ground.
+This article makes three claims and analyzes them using one *governance kit* as testing ground.
 
-| # | Claim | What it gives you |
+| # | Claim | Key outcome |
 |---|---|---|
-| 1 | Every control requirement is enforce, detect, judge or decide. Only *judge* needs a model | A way to size the agent layer before building it. In the kit's 26-control sample, 18 controls need no model at all. |
-| 2 | Catalog, baselines and the control-to-policy mapping live in NIST's machine-readable format (OSCAL), and Azure Policy is generated from them. | One source that tools, auditors and agents read and CI can test, automatically. |
-| 3 | Every change, an agent's included, lands as a pull request to infrastructure as code. | Drift fixed at the source does not come back; agents need no write access. |
+| 1 | Every control requirement is *enforce*, *detect*, *judge* or *decide*.<br>Only *judge* directly benefits from AI agents. | A way to size the agent layer before building it. In the kit's 26-control sample, 18 controls do not require an AI agent. |
+| 2 | Catalog, baselines and the control-to-policy mapping are authored using OSCAL (NIST's machine-readable format), and Azure policies are directly generated from them. | One source that tools, auditors and agents read and CI can test, automatically. |
+| 3 | Every change, including any to the AI agents themselves, requires a pull request to infrastructure as code. | Drifts are reconciled at the source, so that the fix persists.<br>AI agents do not require write access to the infrastructure. |
 
-The [**Agentic Governance Kit**](https://github.com/albigi/agentic-governance-kit) is the deterministic core behind claims 1 and 2: 26 BSI Grundschutz++ controls in OSCAL, five landing-zone baselines, a mapping to 33 Azure Policy built-ins for the services of one reference workload, and a template that assigns them to a management group in one click, report-only.
+The [Agentic Governance Kit](https://github.com/albigi/agentic-governance-kit) provides a deterministic core behind claims 1 and 2:
+- 26 BSI Grundschutz++ controls in OSCAL
+- five landing-zone baselines
+- a mapping to 33 Azure Policy built-ins for the services of one reference workload
+- a template that assigns them to a management group in one click (report-only).
 
 It is currently built for German federal requirements and illustrated with a fictional federal ministry. The method fits any estate with a machine-readable control catalog, irrespective of the underlying regulatory framework.
 
-## 1. Policies are not the bottleneck; decisions are
+## Policies are not the bottleneck; decisions are
 
 In the worked example, a fictional federal ministry is moving legacy applications to sovereign Azure landing zones. Legacy hosting costs millions a year, so every month the last application stays is a missed saving. The platform team must make decisions and prove that every change is safe.
 
-Writing policies is easy; knowing which ones to apply is not. A policy that denies public network access on storage takes a dozen lines. Deciding that a grant portal holding personal data needs the internet-facing *Online* archetype, a specific control set and a privacy impact assessment takes workshops. The hard cases, with high protection needs and thin documentation, sit on the critical path for the migration.
+Writing policies is easy, but knowing which ones to apply is not. A policy that denies public network access on storage takes a dozen lines. Deciding that an application holding personal data requires the internet-facing *Online* landing-zone archetype, a specific control set, and a privacy impact assessment is a much more complex task, which usually requires considerable people and time effort. The hard cases, with high protection needs and thin documentation, can easily become persistent blockers on the cloud migration journey.
 
-The rules are also bound to move faster. BSI now publishes Grundschutz++, the successor to the IT-Grundschutz compendium, as machine-readable OSCAL with rolling updates, and it is certifiable from 2027-01-01 [S1, S2]. C5:2026 applies from 2027-06-01 [S3], and federal bodies must obtain C5 evidence for external cloud services [S4]. Since the NIS2 implementation law, BSI standards bind the federal administration [S5]. Meanwhile a 2023 estimate puts the German public sector's shortfall at about 39,000 IT professionals [S6]. Hiring will not close that gap, nor is it a sustainable strategy in the medium to long term.
+The rules themselves now change faster, too. BSI publishes Grundschutz++, the successor to the IT-Grundschutz compendium, as machine-readable OSCAL with rolling updates, and it is certifiable from 2027-01-01 [S1, S2]. C5:2026 applies from 2027-06-01 [S3], and federal bodies must obtain C5 evidence for external cloud services [S4]. Since the NIS2 implementation law, BSI standards bind the federal administration [S5]. Meanwhile a 2023 estimate puts the German public sector's shortfall at about 39,000 IT professionals [S6]. Hiring will not close that gap, nor is it a sustainable strategy in the medium to long term.
 
-Mapping a continuously updated catalog by hand does not scale, and an agent for everything puts a model where a rule belongs.
+Mapping a continuously updated catalog by hand does not scale; at the same time, delegating everything to agentic AI undermines the safety and deterministic guardrails the regulations are ultimately asking for: any form of interpretation (either human or artificial) should not take over where rules belong.
 
-## 2. Only judgment needs a model
+## Only judgment needs a model
 
-A component is an agent only if a model adds judgment, language or synthesis. A deterministic workflow is a service, and it should be called so. Applied to control requirements, this rule-or-judgment test yields four classes.
+The kit proposes a solution where its components can become actual AI agents only if they require judgment, semantic understanding or synthesis. Anything else stays deterministic: a rule, a mapping table or a workflow.
+
+Applied to control requirements, the *rule-or-judgment test* yields four classes.
 
 ```mermaid
 flowchart TD
@@ -53,11 +57,11 @@ flowchart TD
 | Judge | An agent drafts, a person reviews | A model with tools and a schema-validated output |
 | Decide | A named person | An approval service with rule-based routing |
 
-Three rules make the test usable.
+Three rules make the test usable:
 
 1. **Classify requirements, not controls.** One control often mixes a rule with a judgment. Split it: the rule goes to Policy, and only the judgment goes to an agent.
 2. **Push down, never up.** If a requirement can be enforced, do not merely detect it; if it can be detected, do not judge it. Blocking must be deterministic, instant and never creative.
-3. **Judge feeds decide; it never replaces it.** An agent can write the risk statement for an exception. It cannot accept the risk.
+3. ***Judge* feeds *decide*; it never replaces it.** An agent can write the risk statement for an exception. It cannot accept the risk.
 
 The test was run over the kit's 26 Grundschutz++ controls, classifying each part by the strongest effect its mapped mechanism allows:
 
@@ -68,17 +72,16 @@ The test was run over the kit's 26 Grundschutz++ controls, classifying each part
 | Judge | 6 | 23 % | KONF.11.8, encrypt sensitive data at rest: which data is sensitive is a judgment |
 | Decide | 2 | 8 % | UMS.5.1, exceptions are authorized by a named role |
 
-The result: 18 of the 26 controls do not require a model at all. If your agent layer is larger than your judge class, you are paying a model to run rules.
+> Note: The sample was chosen to map onto Azure and to cover every class, so it over-represents enforce and detect. The class shares above illustrate the method and are not a census of Grundschutz++. The [per-control table](https://github.com/albigi/agentic-governance-kit/blob/main/kit/docs/agent-test-sample.md) in the kit gives the reasoning for each control.
 
-The six judge controls all have a part that Policy enforces or detects. KONF.11.8 (*Konfiguration für Anwendungen KANN schützenswerte Daten bei der Speicherung (at-rest) verschlüsseln,* application configuration MAY encrypt sensitive data at rest) shows the split well:
+Interestingly, 18 of the 26 controls (*enforce* + *detect*) are highly unlikely to benefit from AI. If the agentic layer is oversized compared to the *judge* and *decide* classes, chances are the solution is misusing AI models to run rules (and potentially interpreting them), building up cost and uncertainties.
+
+The six *judge* controls considered all have a part that Policy either enforces or detects. KONF.11.8 (*application configuration MAY encrypt sensitive data at rest*) shows the split well:
 - Customer-managed keys and encryption at host are rules, which Policy denies or audits per resource.
-- Which data counts as *schützenswert* is a judgment. An agent drafts the application's protection need from its profile, and a person reviews it.
-- The reviewed result picks the archetype, and so the baseline. Policy then enforces that baseline, and the judgment itself never touches a resource.
+- Which data counts as worth protecting (*schützenswert*) is a judgment. An agent drafts the application's protection need from its profile, and a person reviews it.
+- The reviewed result picks the right SLZ archetype, and hence the baseline. Policy then enforces that baseline, and the judgment itself never touches a resource directly.
 
-> Note: The sample was chosen to map onto Azure and to cover every class, so it over-represents enforce and detect. The class shares above illustrate the method and are not a census of Grundschutz++. The [per-control table](https://github.com/albigi/agentic-governance-kit/blob/main/kit/docs/agent-test-sample.md) gives the reasoning for each control.
-
-
-## 3. OSCAL as data contract
+## OSCAL as data contract
 
 Agents need a control language they can read, auditors one they trust, and the pipeline one it can test. OSCAL, NIST's open format for catalogs, baselines, implementations and assessments, serves all three [S8].
 
@@ -102,9 +105,9 @@ flowchart LR
 
 | Step | OSCAL model | What it holds |
 |---|---|---|
-| Select | Catalog | 26 controls in 8 groups, extracted from BSI's catalog at a pinned commit, BSI's text unchanged, with C5:2026 and ISO 27001 references |
-| Baseline | Profile, one per Sovereign Landing Zone archetype the kit models (all landing-zone archetypes but Local) | The 5 profiles have the following controls mapped:<br>- Public: 13 controls<br>- Corp: 21<br>- Online: 18<br>- Confidential Corp: 25<br>- Confidential Online: 26<br>All with BSI's open parameters filled in, such as log retention of 90 days, or 365 in the confidential archetypes. |
-| Map | Component definition | 41 components: 33 Azure Policy built-ins, 2 Sovereign Landing Zone initiatives, 4 services and 2 processes, each naming the controls it implements |
+| Select | Catalog | 26 controls in 8 groups, extracted from BSI's digital catalog at a pinned commit, BSI's text unchanged, with C5:2026 and ISO 27001 references |
+| Baseline | Profile, one per Sovereign Landing Zone archetype modeled<br>(all but *Local*) | The 5 profiles have the following controls mapped:<br>- *Public*: 13 controls<br>- *Corp*: 21<br>- *Online*: 18<br>- *Confidential Corp*: 25<br>- *Confidential Online*: 26<br>All include BSI's open parameters filled in (e.g.: 90d vs 365d for log retention in the *standard* vs *confidential* SLZs). |
+| Map | Component definition | 41 components in total, each naming the controls it implements:<br>- 33 Azure Policy built-ins<br>- 2 Sovereign Landing Zone initiatives<br>- 4 services<br>- 2 processes |
 | Generate | None | The initiative with one effect parameter per policy, the assignment parameters per archetype, and a readable mapping table |
 | Deploy | None | A Bicep template that assigns one archetype's baseline to a management group |
 
@@ -129,19 +132,19 @@ The mapping is a plain OSCAL component per built-in policy, with a few propertie
 ```
 
 
-### What the contract enables
+### What the kit's OSCAL-based contracts bring
 
 - **Each archetype's baseline sets every policy's effect.** For each archetype, the generator gives every policy one of three effects:
     - `Disabled`, if the archetype's baseline contains none of the controls the policy implements;
     - `Deny`, if the mapping lists the archetype under `deny-archetype`;
     - otherwise its audit effect, `Audit` or `AuditIfNotExists`.
 
-    A baseline is therefore just a list of control IDs, and tightening a policy from audit to deny is a one-line pull request that a security officer can read. Today the initiative denies one thing: public network access on storage, in Corp and Confidential Corp, the archetypes without an internet edge. Everything else audits during a reporting period.
+    A baseline is therefore just a list of control IDs, and tightening a policy from audit to deny is a one-line pull request that a security officer can either request or validate.
 
-- **Nothing that reaches Azure is written by hand.** CI validates every file against NIST's OSCAL 1.1.3 schemas, then checks the cross-references: every profile control exists, every open parameter is set, every control is implemented somewhere. It also fails if a generated file is stale or if the one-click template no longer matches its Bicep source.
+- **Nothing that reaches Azure is written by hand.** CI validates every file against NIST's OSCAL 1.1.3 schemas, then checks the cross-references: every profile control exists, every open parameter is set, every control has to be implemented. It also fails if a generated file is stale or if the one-click template no longer matches its Bicep source.
 
 - **The mapping says where Policy stops.** Nine controls are met, wholly or in part, outside the initiative, and the component definition names how:
-    - data location by the Sovereign Landing Zone's global policies
+    - data location by the SLZ's global policies
     - isolation and encryption at rest by its confidential policies
     - multi-factor authentication by Conditional Access
     - just-in-time privilege by Privileged Identity Management
@@ -149,15 +152,17 @@ The mapping is a plain OSCAL component per built-in policy, with a few propertie
     - the tamper-proof log by an evidence sealer
     - the provider contract by a process
 
-    An auditor sees each gap and its owner immediately, in the same file as the policies.
+    An auditor sees each potential gap and its owners immediately, in the same file as the policies.
 
-- **It runs in one click and blocks nothing.** The template creates one custom initiative and one assignment at the management group you pick, in `DoNotEnforce` mode, so the first deployment only reports. Azure Policy itself is free on Azure resources [S13]. The repository has a Deploy to Azure button [S14], and removal takes two CLI commands.
+- **It runs in one click and blocks nothing.** The template creates one custom initiative and one assignment at the management group you pick, in `DoNotEnforce` mode, so the first deployment only reports. The [kit's GitHub repo](https://github.com/albigi/agentic-governance-kit) has a Deploy to Azure button [S14], and removal takes two CLI commands.
 
-- **The tools read OSCAL, whatever the framework.** Another catalog needs a new selection, new profiles and a new mapping, but no new code. The kit has only been run on Grundschutz++, so this is a design claim *(inferred)*.
+- **The tools read OSCAL, whatever the framework.** Another catalog needs a new selection, new profiles and a new mapping, but no new code. The kit has only been run on Grundschutz++, so this is a design claim.
 
-## 4. Agents propose, people decide
+> Note: currently the kit's initiative denies only public network access on storage, in Corp and Confidential Corp (the archetypes without an internet edge). Everything else audits during a reporting period.
 
-The kit is the deterministic core. Around it, a reference architecture adds a thin layer of deterministic services and a few read-only agents. The kit does not ship this layer; this section describes its design.
+## Beyond the kit: an agentic governance reference architecture
+
+The kit provides a deterministic core layer to accommodate broader scopes and platform solutions. The following reference architecture illustrates how a thin layer of services and read-only agents can be added to complement the kit's capabilities.
 
 ```mermaid
 flowchart LR
@@ -189,44 +194,34 @@ flowchart LR
   APR --> SEAL
 ```
 
-### The agents
-
-The architecture defines five agents. Each drafts; a rule or a person decides.
+The architecture proposes five agents that review and draft; a rule or a person is ultimately responsible for any decision. Not every agent maps to a judge control: the catalog mapper, drift triage and evidence compiler do the mapping, explaining and narrating around the controls, which is judgment by nature, while the rules they touch stay deterministic.
 
 | Agent | Drafts | What it brings |
 |---|---|---|
-| Profiler | An application's protection need and archetype, from its CMDB record and questionnaire | The hardest migration cases start from a reviewed draft instead of a blank workshop |
+| Profiler | An application's protection need and archetype, from its CMDB record and questionnaire | The hardest migration cases start from an agent-curated draft to review instead of a blank workshop |
 | Catalog mapper | A pull request that maps a new Grundschutz++ release to policies | The mapping keeps pace with BSI's rolling updates |
-| Exception assessor | The risk statement for an exception request; it may raise the rule-based rating, never lower it | Approvers decide on a structured assessment |
+| Exception assessor | The risk statement for an exception request; it may raise the rule-based rating, never lower it | Approvers decide on a structured and consistent agent-curated assessment |
 | Drift triage | An explanation of the drift and the fix to the IaC code behind it | Drift is fixed at the source, so it does not come back |
-| Evidence compiler | The evidence pack an auditor reads, after checking the hash chain and flagging gaps | Narrative built from sealed records |
+| Evidence compiler | The evidence pack an auditor reads | Narrative and audit-evidence built from sealed records |
 
-### Design rules
+Agents in audit scope are measured like any other control. Each has a golden set of fictional cases with known answers. Any change to its instructions, model or tools runs the set in CI, and the change merges only if the results stay within the agent's thresholds, with zero safety failures. Because Microsoft's AI Red Teaming Agent runs its agent scenarios single-turn and in English only [S23], the design adds a custom attack set: 24 injections, 16 in German, hidden in CMDB rows, questionnaires, exception justifications, resource tags and catalog entries.
 
-The architecture follows five design rules.
+The reference architecture is grounded on five design rules:
 
-**1. Agents propose, people decide, code lands.** No agent holds an Azure write permission. Every change, a drift fix or a policy exemption included, is a pull request to infrastructure code. Exemptions are code too, with a category and an expiry date [S15].
+1. **Agents propose, people decide, code lands.** No agent holds an Azure write permission. Every change, a drift fix or a policy exemption included, is a pull request to infrastructure code. Exemptions are code too, with a category and an expiry date [S15].
+2. **A rule rates the risk; a named person approves.** The approval service rates each pull request from what it changes: paths, resource types, exemption category and duration. An agent may raise the risk profile rating, but never lower it. Agents cannot approve PRs, and a high-risk score requires two distinct approvals.
+3. **Agents are workloads in audit scope.** Each agent has its own Entra agent identity [S16], reader access, an allow-list of tools and a kill switch. Every decision writes a hash-chained record: inputs hash, model and prompt version, tools called, output and the human decision. Managed guardrails are a layer, not a boundary: they do not screen MCP tool responses [S17], so services pre-scan untrusted documents with Prompt Shields [S18] and every output must match a JSON schema.
+4. **Fix the source, not the resource.** Policy can remediate a resource in place [S19], but in an estate run from code the next deployment re-applies the template and the drift comes back. So Policy keeps remediating the resource, and the drift-triage agent drafts the fix to the IaC code behind it. Resource changes surface in minutes [S20] and Policy state events in up to twenty [S21], so the agent drafts the fix on the fast path, and the PR merges only after Policy confirms and a named person approves.
+5. **The governance layer is held to its own rules.** Profiled like any other application, it lands in a confidential archetype, because a tampered decision log would give false assurances.
 
-**2. A rule rates the risk; a person approves.** The approval service rates each pull request from what it changes: paths, resource types, exemption category and duration. An agent may raise the rating, never lower it. An agent cannot approve, the requester cannot approve, high risk needs two different people, and an approval binds to the reviewed commit, so a new push resets it.
-
-**3. Agents are workloads in audit scope.** Each agent has its own Entra agent identity [S16], reader access, an allowlist of tools and a kill switch, and its fallback is today's manual process. Every decision writes a hash-chained record: inputs hash, model and prompt version, tools called, output and the human decision. Managed guardrails are a layer, not a boundary: they do not screen MCP tool responses [S17], so services pre-scan untrusted documents with Prompt Shields [S18] and every output must match a JSON schema.
-
-**4. Fix the source, not the resource.** Policy can remediate a resource in place [S19], but in an estate run from code the next deployment re-applies the template and the drift comes back. So Policy keeps remediating the resource, and the drift-triage agent drafts the fix to the IaC code behind it. Resource changes surface in minutes [S20] and Policy state events in up to twenty [S21], so the agent drafts on the fast path and merges only after Policy confirms.
-
-**5. The governance layer is held to its own rules.** Profiled like any other application, it lands in a confidential archetype, because a tampered decision log would give false assurance everywhere.
-
-### Testing the agents
-
-Agents in audit scope are measured like any other control. Each has a golden set of fictional cases with known answers. Any change to its instructions, model or tools runs the set in CI, and the change merges only if the results stay within the agent's thresholds, with zero safety failures. Because Microsoft's AI Red Teaming Agent runs its agent scenarios single-turn and in English only [S23], the design adds a custom attack set: 24 injections, 16 in German, hidden in CMDB rows, questionnaires, exception justifications, resource tags and catalog entries. Live results are pending, so this article claims none.
-
-## 5. Gaps, workarounds and when not to use this
+## Gaps, workarounds and no-gos
 
 | Gap | Workaround |
 |---|---|
 | Azure has no Grundschutz++ mapping [S9] | A mapping in OSCAL, from which Azure Policy is generated |
 | Managed guardrails do not screen MCP tool responses [S17] | Prompt Shields pre-scan; schema-validated outputs |
 | Agent red teaming is English-only [S23] | A custom attack set, 16 of 24 injections in German |
-| Policy events are too slow to show a fix in one conversation [S21] | Fast path from resource changes; merge only on Policy confirmation |
+| Policy events are too slow to show a fix in one conversation [S21] | Fast path from resource changes; merge only on Policy confirmation and approval |
 
 | Situation | Why it does not pay |
 |---|---|
@@ -236,7 +231,7 @@ Agents in audit scope are measured like any other control. Each has a golden set
 | No infrastructure-as-code discipline | "Fix the source" needs a source; such estates get Policy remediation only |
 | Everything must be generally available | Agent guardrails [S17] and the confidential sovereign initiative [S22] are in preview at the time of writing |
 
-> Under the EU AI Act, the risk class follows the use, not the technology. The high-risk uses it lists are decisions about people, such as hiring or access to public services, and safety components of products or critical infrastructure [S26]. Agents that draft assessments of cloud resources for a person to review are neither, so they are likely not high-risk. Where a use does qualify, the high-risk duties apply from 2027-12-02 [S25]. Either way, the design logs every decision and keeps a person in the loop.
+> Under the EU AI Act, the risk class follows the use, not the technology. The high-risk uses it lists are decisions about people, such as hiring or access to public services, and safety components of products or critical infrastructure [S26]. Agents that draft assessments of cloud resources for a person to review are neither, so they are likely not high-risk. This is the author's reading, not legal advice; confirm the classification with your legal or compliance team. Where a use does qualify, the high-risk duties apply from 2027-12-02 [S25]. Either way, the design logs every decision and keeps a person in the loop.
 
 ## Sources
 
