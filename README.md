@@ -102,11 +102,11 @@ az policy set-definition delete --name ack-bsi-grundschutz-plus-plus --managemen
 ## How to pin a version?
 The button above always deploys the latest `main`. To stay on a tested state, pin a release: every release is a `vMAJOR.MINOR.PATCH` tag, listed in the [changelog](CHANGELOG.md). The OSCAL files and the deployed initiative (`metadata.version`) carry the same number, so Azure shows which release you assigned.
 
-| Pin with | How, e.g. for v1.0.0 |
+| Pin with | How, e.g. for v1.0.1 |
 |---|---|
-| Azure portal | [Deploy v1.0.0 to Azure](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Falbigi%2Fagentic-governance-kit%2Fv1.0.0%2Fkit%2Fpolicy%2Fazuredeploy.json): the button's link with `main` replaced by the tag |
-| Azure CLI | `--template-uri https://raw.githubusercontent.com/albigi/agentic-governance-kit/v1.0.0/kit/policy/azuredeploy.json` instead of `--template-file` |
-| Your own IaC or OSCAL tools | `git clone --branch v1.0.0 --depth 1 https://github.com/albigi/agentic-governance-kit`, or a Git submodule at the tag |
+| Azure portal | [Deploy v1.0.1 to Azure](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Falbigi%2Fagentic-governance-kit%2Fv1.0.1%2Fkit%2Fpolicy%2Fazuredeploy.json): the button's link with `main` replaced by the tag |
+| Azure CLI | `--template-uri https://raw.githubusercontent.com/albigi/agentic-governance-kit/v1.0.1/kit/policy/azuredeploy.json` instead of `--template-file` |
+| Your own IaC or OSCAL tools | `git clone --branch v1.0.1 --depth 1 https://github.com/albigi/agentic-governance-kit`, or a Git submodule at the tag |
 
 Versions follow [Semantic Versioning](https://semver.org) and Azure Policy's own rules for initiatives (see [Sources](#sources)):
 

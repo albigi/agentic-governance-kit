@@ -2,7 +2,7 @@
 # (kit/tools/content) and the dev tools, so `uv run ack-kit-content ...` works after a clone.
 [project]
 name = "agentic-governance-kit"
-version = "1.0.0"
+version = "1.0.1"
 description = "BSI Grundschutz++ baselines in OSCAL, mapped to Azure Policy"
 requires-python = ">=3.12"
 dependencies = ["ack-kit-content"]
